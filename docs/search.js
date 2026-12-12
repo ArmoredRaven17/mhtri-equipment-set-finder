@@ -363,13 +363,24 @@
   // talisman record carries tw = { 1: ways } (the number of charm rolls
   // that give it) and w, the same number.
   // Per table: the talismans by tree and by slot count, tidiest first.
-  function talIndex(data, table) {
+  // Only talismans a charm of the query's quest levels can turn into are
+  // indexed, weighted by the rolls of those charms (cw, ca: talismans.js).
+  function talIndex(data, table, query) {
     const cache = data.talCache || (data.talCache = {});
-    if (cache[table]) return cache[table];
+    const ck = table + "|" + query.village + "|" + query.port;
+    if (cache[ck]) return cache[ck];
+    const waysOf = a => {
+      if (!unlocked(a.a, query)) return 0;
+      if (table) return a.tw[table] || 0;
+      if (!a.cw) return a.w;
+      let n = 0;
+      for (let i = 0; i < a.cw.length; i++) if (unlocked(a.ca[i], query)) n += a.cw[i];
+      return n;
+    };
     const T = data.armor.talisman || {};
     const byTree = new Map(), bySlots = [[], [], [], []], ways = [0, 0, 0, 0], stands = [];
     for (const key of Object.keys(T)) {
-      const a = T[key], w = table ? (a.tw[table] || 0) : a.w;
+      const a = T[key], w = waysOf(a);
       if (!w) continue;
       const e = { id: Number(key), a, w };
       if (a.any) { stands.push(e); continue; } // "any talisman with that many slots"
@@ -378,7 +389,7 @@
     }
     const minus = a => (a.sk.some(x => x[1] < 0) ? 1 : 0);
     for (const l of bySlots) l.sort((x, y) => (x.a.sk.length - y.a.sk.length) || (minus(x.a) - minus(y.a)) || (y.w - x.w) || (x.id - y.id));
-    return (cache[table] = { byTree, bySlots, ways, stands });
+    return (cache[ck] = { byTree, bySlots, ways, stands });
   }
   // Talismans alike for this query — the same points on every wanted tree and
   // the same slots — are one group, as with armor, and the groups come most
@@ -413,7 +424,7 @@
       }
       return [none, ...map.values()];
     }
-    const ix = talIndex(ctx.data, q.table || 0);
+    const ix = talIndex(ctx.data, q.table || 0, q);
     const few = e => mode === "two" || e.a.sk.length <= 1;
     const wanted = new Set(ctx.want.map(w => w[0]));
     const seen = new Set(), map = new Map();

@@ -159,7 +159,8 @@
         }
       }
       if (excluded.has(`${slot}-${p.id}`)) fails.push(`${a.n}: excluded.`);
-      if (!unlocked(a.a)) fails.push(`${a.n}: above the rank limit.`);
+      // The hunter's own talismans are theirs whatever the level.
+      if (!(slot === "talisman" && query.talismans === "user") && !unlocked(a.a)) fails.push(`${a.n}: above the rank limit.`);
       if (query.owned && !(query.owned.armor[slot] || []).includes(p.id)) fails.push(`${a.n}: not owned.`);
     }
     for (const id of Object.keys(used))

@@ -48,7 +48,7 @@ function makeTables(R, maxActive) {
         const tw = {}; let w = 0;
         for (const t of [1, 2, 3]) if (R.chance(0.6)) { tw[t] = R.int(1, 9); w += tw[t]; }
         if (!w) { tw[1] = 1; w = 1; }
-        armor[slot][id] = { n: `talisman${id}`, r: 0, c: 0, g: 0, s: R.int(0, 3), sk: sk.slice(0, 2), res: [0, 0, 0, 0, 0], d: [0, 0], a: "0000000000", tw, w };
+        armor[slot][id] = { n: `talisman${id}`, r: 0, c: 0, g: 0, s: R.int(0, 3), sk: sk.slice(0, 2), res: [0, 0, 0, 0, 0], d: [0, 0], a: R.pick(MASKS), tw, w };
         continue;
       }
       armor[slot][id] = {
@@ -60,8 +60,12 @@ function makeTables(R, maxActive) {
   }
   // The stand-ins for "any talisman with that many slots" (talismans.js makes them for the real data).
   for (let s = 1; s <= 3; s++) {
-    const rec = { n: "Any Talisman", r: 0, c: 0, g: 0, s, sk: [], res: [0, 0, 0, 0, 0], d: [0, 0], a: "0000000000", tw: {}, w: 0, any: 1 };
-    for (const a of Object.values(armor.talisman)) if (a.s === s) { for (const t of Object.keys(a.tw)) rec.tw[t] = (rec.tw[t] || 0) + a.tw[t]; rec.w += a.w; }
+    // Available where any talisman with that many slots is.
+    const rec = { n: "Any Talisman", r: 0, c: 0, g: 0, s, sk: [], res: [0, 0, 0, 0, 0], d: [0, 0], a: "cccccccccc", tw: {}, w: 0, any: 1 };
+    for (const a of Object.values(armor.talisman)) if (a.s === s) {
+      for (const t of Object.keys(a.tw)) rec.tw[t] = (rec.tw[t] || 0) + a.tw[t]; rec.w += a.w;
+      rec.a = Array.from(rec.a, (c, i) => (parseInt(c, 13) <= parseInt(a.a[i], 13) ? c : a.a[i])).join("");
+    }
     if (rec.w) armor.talisman[900 + s] = rec;
   }
   const decos = {};
@@ -245,6 +249,9 @@ const REQUESTS = [
   { names: ["Attack Up (S)"], cls: 1, gender: 2 },
   { names: ["Attack Up (S)"], cls: 1, village: 0, port: 2 },
   { names: ["Attack Up (S)"], cls: 1, village: 4, port: 0 },
+  { names: ["Attack Up (M)", "Evasion +1"], cls: 1, village: 1, port: 0, table: 0 },
+  { names: ["Attack Up (M)", "Evasion +1"], cls: 1, village: 3, port: 0, table: 0 },
+  { names: ["Attack Up (M)", "Evasion +1"], cls: 1, village: 0, port: 4, table: 0 },
   { names: ["Attack Up (L)", "Sharpness +1"], cls: 1, weaponSlots: 1, village: 6, port: 3, table: 0 },
   { names: ["Attack Up (L)", "Evasion +2", "Sharpness +1", "Razor Sharp", "HG Earplugs"], cls: 1, weaponSlots: 3, table: 0 },
 ];
@@ -260,6 +267,8 @@ for (const req of ONLY === "1" ? [] : REQUESTS) {
     if (!r) continue;
     n++;
     for (const [t, thr] of want) ok(r.check.treePoints[t] >= thr, `${req.names}: a shown set is short on ${DATA.skills.trees[t]}`);
+    const tp = r.build.pieces.talisman;
+    if (tp) ok(q.port >= parseInt(DATA.armor.talisman[tp.id].a[q.village], 13), `${req.names}: a shown talisman is above the quest level`);
   }
   ok(stats.dropped === 0, `${req.names}: the guard dropped ${stats.dropped}`);
   console.log(`  ${req.names.join(" + ")}: ${n} shown${stats.capped ? " (capped)" : ""}, ${stats.combos} combinations, ${stats.rejected} rejected, ${stats.unresolved} unresolved, ${stats.nodes} nodes, ${Date.now() - t0} ms`);

@@ -193,5 +193,17 @@ const Q = o => Object.assign({ want: [], cls: 1, gender: 2, weaponSlots: 0, vill
   ok(!passes(two, { talismans: "slots" }) && !passes(two, { talismans: "one" }) && passes(two, { talismans: "two" }), "a two-skill talisman: only with two skills");
   ok(passes(one, { talismans: "user", mine: [one] }) && !passes(two, { talismans: "user", mine: [one] }) && !passes(stand[0], { talismans: "user", mine: [one] }), "the hunter's own: those and no other");
   ok(SSEngine.verify(b, Q3({ talismans: "none", pins: { talisman: one } }), DATA).ok, "a pinned talisman is the hunter's own");
+  // Talisman levels: a talisman is searched once a charm that can turn into it can be got.
+  const CH = globalThis.SS_CHARMS;
+  ok(CH.names.join() === "Mystery Charm,Shining Charm,Timeworn Charm" && CH.a.join() === "1100000000,2222000000,4444444444", "charm levels: Mystery Village 2 / City 1, Shining Village 4 / City 2, Timeworn City 4");
+  ok(tal.concat(stand).every(id => { const a = DATA.armor.talisman[id]; return a.cw.length === 3 && a.cw.reduce((x, y) => x + y, 0) === a.w && a.ca === CH.a; }), "every talisman: its ways per charm add up");
+  const onlyFrom = i => tal.find(id => { const a = DATA.armor.talisman[id]; return a.cw.every((w, k) => (k === i) === (w > 0)); });
+  const myst = onlyFrom(0), time = onlyFrom(2);
+  ok(myst != null && time != null, "a talisman only a Mystery Charm gives, and one only a Timeworn Charm gives");
+  ok(DATA.armor.talisman[myst].a === CH.a[0] && DATA.armor.talisman[time].a === CH.a[2], "their levels are their charm's");
+  ok(passes(myst, { village: 2, port: 0 }) && passes(myst, { village: 0, port: 1 }) && !passes(myst, { village: 1, port: 0 }), "a Mystery Charm talisman: Village 2 stars or City 1 star");
+  ok(!passes(time, { village: 6, port: 3 }) && passes(time, { village: 0, port: 4 }), "a Timeworn Charm talisman: City 4 stars");
+  ok(passes(time, { village: 1, port: 0, talismans: "user", mine: [time] }) && SSEngine.verify(withTal(time), Q3({ village: 1, port: 0, talismans: "none", pins: { talisman: time } }), DATA).ok, "the hunter's own talisman, entered or pinned, is theirs at any level");
+  ok(!passes(stand[0], { village: 1, port: 0 }) && passes(stand[0], { village: 2, port: 0 }), "the stand-in follows the first charm that gives such a talisman");
 }
 done("test-engine");

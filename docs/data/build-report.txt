@@ -832,3 +832,7 @@ Fusillade Jewel: Village -, City 6
 Dung Jewel: Village 1, City 1
 Torchlight Jewel: Village 5, City 3
 
+-- the first level each charm is found at on one list alone --
+Mystery Charm: Village 2, City 1
+Shining Charm: Village 4, City 2
+Timeworn Charm: Village -, City 4

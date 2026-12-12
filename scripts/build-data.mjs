@@ -207,6 +207,7 @@ report.unshift(
   "-- the first level each recipe opens at on one list alone (- = not on that list alone) --",
   ...levelRows,
   "",
+  "-- the first level each charm is found at on one list alone --",
 );
 if (errors.length) {
   console.error(`BUILD FAILED: ${errors.length} problem(s)`);
@@ -228,6 +229,17 @@ emit("materials.js", "SS_MATERIALS", materials);
   for (const pool of tal.pools) for (const t of pool) if (!skills.trees[t] || t === TORSO) { console.error(`BUILD FAILED: talisman skill ${t} is not a tree`); process.exit(1); }
   for (const [id, name] of Object.entries(tal.trees)) if (skills.trees[id] !== norm(name)) { console.error(`BUILD FAILED: talisman tree ${id} is ${name}, the bundle has ${skills.trees[id]}`); process.exit(1); }
   emit("talismans.js", "TRI_CHARM_DATA", tal);
+  // From which quest level each charm can be got (ranks.mjs): a talisman is
+  // searched once a charm that can turn into it is available.
+  const charms = { names: [], a: [] };
+  for (const c of tal.charms) {
+    const r = ranks.src.get(norm(c.name));
+    if (!r) { console.error(`BUILD FAILED: no source found for ${c.name}`); process.exit(1); }
+    const top = withTriTop(r);
+    charms.names.push(norm(c.name)); charms.a.push(encode(top));
+    report.push(`${norm(c.name)}: Village ${firstVillage(top) || "-"}, City ${firstCity(top) || "-"}`);
+  }
+  emit("charms.js", "SS_CHARMS", charms);
 }
 writeFileSync(join(OUT, "build-report.txt"), report.join("\n") + "\n");
 console.log(report.slice(0, 9).join("\n"));

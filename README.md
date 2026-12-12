@@ -31,6 +31,10 @@ The game seeds its charm generator with one fixed value, so there is one table a
 Each armor combination is listed once, with the talisman given by the most charm rolls that completes it, or with
 none when none is needed. Pin a talisman to search with your own.
 
+A talisman is searched only once a charm that can turn into it can be got at the chosen quest levels (Mystery
+Charm: Village 2 stars or City 1 star; Shining Charm: Village 4 or City 2; Timeworn Charm: City 4). A talisman you
+enter or pin is yours at any level.
+
 ## Run
 
     node scripts/dev-server.mjs 8145
