@@ -3,11 +3,14 @@
 //   node scripts/build-data.mjs [--out <dir>] [--rom <dir>]
 //
 // SOURCE
-//   MHTri-Extract/out/equip   armor.json, decorations.json, skills.json,
-//                             manifest.json — read from the US game (RMHE08)
-//                             by MHTri-Extract/tools/build_tri_equip.py. The
-//                             source of every piece, slot count, skill point,
-//                             skill step and recipe in the app.
+//   mh-rom-tools/out/tri   the MH Tri data bundle, read from the US game
+//                          (RMHE08) by MHTri-Extract/tools/build_tri_*.py and
+//                          copied here: armor.json, decorations.json,
+//                          skills.json, manifest.json — the source of every
+//                          piece, slot count, skill point, skill step and
+//                          recipe in the app — and quests.json,
+//                          monsters.json, gathering.json, from which
+//                          ranks.mjs works out each piece's quest level.
 //
 // CHECKS (any failure stops the build, nothing is written)
 //   - every tree but Torso Up has a ladder on the game's six steps, and
@@ -18,6 +21,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildRanks, encode, withTriTop, firstVillage, firstCity, ANYWHERE } from "./ranks.mjs";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const arg = (name, dflt) => {
@@ -25,7 +29,7 @@ const arg = (name, dflt) => {
   return i > 0 ? process.argv[i + 1] : dflt;
 };
 const OUT = arg("--out", join(ROOT, "docs", "data"));
-const ROM = arg("--rom", "F:/Monster Hunter Extractions/MHTri-Extract/out/equip");
+const ROM = arg("--rom", "C:/Coding Repos/mh-rom-tools/out/tri");
 // The charm generator's tables (templates, skill pools), read from the ROM
 // for the MH Tri Charm Tables app.
 const TALISMANS = arg("--talismans", "C:/Coding Repos/mhtri-charm-tables/docs/data.js");
@@ -80,10 +84,20 @@ for (const t of romSkills.trees) {
 }
 
 // ---- armor ------------------------------------------------------------
-// Every piece is searched at any quest level: where each material comes from
-// has not been read from the game, so no made-when level is known. `a` keeps
-// the MH3U finder's shape (ten base-13 digits) with every digit 0.
-const ANY_LEVEL = "0000000000";
+// a: the made-when string (ranks.mjs): per village level 0..9 (MH Tri uses
+// 0..6), the least city level that makes the piece available, as ten base-13
+// digits. A piece with no recipe is given by the game another way and is
+// searched at any level.
+const ranks = buildRanks(ROM);
+const ANY_LEVEL = encode(ANYWHERE);
+const levelRows = [];
+const madeWhen = (materials, owner) => {
+  if (!materials.length) return ANY_LEVEL;
+  const { region, known } = ranks.recipeRegion(materials, owner);
+  const r = withTriTop(region);
+  levelRows.push(`${owner}: ${known ? `Village ${firstVillage(r) || "-"}, City ${firstCity(r) || "-"}` : "no material with a known source: any level"}`);
+  return encode(r);
+};
 const CLASS = { Both: 0, Blademaster: 1, Gunner: 2 };
 const GENDER = { Both: 0, Male: 1, Female: 2 };
 const armor = { head: {}, chest: {}, arms: {}, waist: {}, legs: {} };
@@ -118,7 +132,7 @@ for (const e of romArmor) {
   if (d.length !== 3 || !(d[0] <= d[1] && d[1] <= d[2])) errors.push(`${e.id} ${name}: defense ${d}`);
   armor[slot][id] = {
     n: name, r: e.rarity, c: CLASS[e.class], g: GENDER[e.gender], s: p.slots,
-    sk, ...(torso ? { t: 1 } : {}), res: e.res, d: [d[0], d[2]], a: ANY_LEVEL, v: 0, h: 0,
+    sk, ...(torso ? { t: 1 } : {}), res: e.res, d: [d[0], d[2]], a: madeWhen(p.create, name), v: 0, h: 0,
   };
   // A piece with no recipe cannot be made at the smithy: the game gives it
   // to the hunter another way. It is searched like any other piece and the
@@ -136,7 +150,7 @@ for (const d of romDecos) {
   if (!(d.slots >= 1 && d.slots <= 3)) errors.push(`deco ${d.name}: slots ${d.slots}`);
   if (decos[d.id]) errors.push(`deco id twice: ${d.id}`);
   if (!d.create.length) errors.push(`deco ${d.name}: no recipe`);
-  decos[d.id] = { n: norm(d.name), s: d.slots, sk, a: ANY_LEVEL };
+  decos[d.id] = { n: norm(d.name), s: d.slots, sk, a: madeWhen(d.create, norm(d.name)) };
 }
 
 // ---- materials --------------------------------------------------------
@@ -173,13 +187,25 @@ report.unshift(
   `the most skills active at once: ${skills.MAX_ACTIVE}`,
   "",
   "-- NOT READ FROM THE GAME --",
-  "where each material comes from: every piece and decoration is searched at any quest level, and the page offers no level limit",
+  "combinations, shops, the farm, the fishing fleet, trades and the Arena's coins: a material with no source found does not hold a piece back",
+  "which large monsters visit Moga Woods at which point in the story: only its gathering points are counted, from Village 1 star",
+  "what unlocks each star level, and the smithy's own conditions for listing a recipe",
   "the recipe tables' flag and group bytes (what unlocks a recipe at the smithy)",
   "the game mode that sets a piece's top upgrade level: the top defense shown is the higher of the two the game has",
   "how often a talisman is given: the app orders talismans by the number of charm rolls that give them, every charm counted alike",
   "",
   `-- pieces with no recipe (${noRecipe.length}): searched at any level, materials N/A --`,
   ...noRecipe,
+  "",
+  `-- quest levels: ${ranks.counted} village and city quests counted --`,
+  ...Object.entries(ranks.perLevel).map(([k, n]) => `  ${k} star: ${n} quests`),
+  ...ranks.notes,
+  "",
+  `-- materials with no source found (${ranks.unknown.size}): they do not hold a piece back --`,
+  ...[...ranks.unknown].map(([n, owners]) => `  ${n}: ${owners.length} recipes`),
+  "",
+  "-- the first level each recipe opens at on one list alone (- = not on that list alone) --",
+  ...levelRows,
   "",
 );
 if (errors.length) {

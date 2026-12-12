@@ -8,7 +8,9 @@ trees: 84; ladders: 83; activated skills: 197
 the most skills active at once: 8
 
 -- NOT READ FROM THE GAME --
-where each material comes from: every piece and decoration is searched at any quest level, and the page offers no level limit
+combinations, shops, the farm, the fishing fleet, trades and the Arena's coins: a material with no source found does not hold a piece back
+which large monsters visit Moga Woods at which point in the story: only its gathering points are counted, from Village 1 star
+what unlocks each star level, and the smithy's own conditions for listing a recipe
 the recipe tables' flag and group bytes (what unlocks a recipe at the smithy)
 the game mode that sets a piece's top upgrade level: the top defense shown is the higher of the two the game has
 how often a talisman is given: the app orders talismans by the number of charm rolls that give them, every charm counted alike
@@ -29,4 +31,804 @@ Voracious Earring
 Kirin Earring
 Stimulus Earring
 Earring of Fate
+
+-- quest levels: 152 village and city quests counted --
+  village 1 star: 6 quests
+  village 2 star: 6 quests
+  village 3 star: 10 quests
+  village 4 star: 11 quests
+  village 5 star: 13 quests
+  village 6 star: 8 quests
+  city 1 star: 14 quests
+  city 2 star: 16 quests
+  city 3 star: 20 quests
+  city 4 star: 20 quests
+  city 5 star: 19 quests
+  city 6 star: 9 quests
+quest 19001 The Brilliant Darkness: no gathering set for stage 10 at high rank
+
+-- materials with no source found (22): they do not hold a piece back --
+  Great Jaggi Coin: 13 recipes
+  Qurupeco Coin: 18 recipes
+  Lagiacrus Coin: 16 recipes
+  Pinnacle Coin: 20 recipes
+  Barroth Coin: 16 recipes
+  Antiseptic Stone: 9 recipes
+  Hunter King Coin: 23 recipes
+  R.Ludroth Coin: 15 recipes
+  Barioth Coin: 17 recipes
+  Diablos Coin: 9 recipes
+  HellHunter Tag: 3 recipes
+  SoulHunter Tag: 3 recipes
+  Rathian Coin: 13 recipes
+  Uragaan Coin: 18 recipes
+  Agnaktor Coin: 9 recipes
+  Gobul Coin: 16 recipes
+  Deviljho Coin: 9 recipes
+  Rathalos Coin: 7 recipes
+  Wyvrnhide Ticket: 1 recipes
+  Great Jaggi Head: 1 recipes
+  Black Gem Ticket: 1 recipes
+  Dung Bomb: 1 recipes
+
+-- the first level each recipe opens at on one list alone (- = not on that list alone) --
+Leather Vest: Village 1, City 1
+Chainmail Vest: Village 1, City 1
+Loc Lac Shawl: Village 1, City 1
+Hunter's Mail: Village 1, City 1
+Hunter's Vest: Village 1, City 1
+Bone Mail: Village 2, City 1
+Bone Vest: Village 2, City 1
+Alloy Mail: Village 2, City 1
+Alloy Vest: Village 2, City 1
+Jaggi Mail: Village 2, City 1
+Jaggi Vest: Village 2, City 1
+Bnahabra Suit: Village 3, City 1
+Bnahabra Vest: Village 3, City 1
+Rhenoplos Mail: Village 3, City 1
+Rhenoplos Vest: Village 3, City 1
+Qurupeco Mail: Village 3, City 1
+Qurupeco Vest: Village 3, City 1
+Ludroth Mail: Village 3, City 1
+Ludroth Vest: Village 3, City 1
+Steel Mail: Village 4, City 2
+Baggi Mail: Village 4, City 2
+Baggi Vest: Village 4, City 2
+Barroth Mail: Village 3, City 2
+Barroth Vest: Village 3, City 2
+Gobul Mail: Village 4, City 2
+Gobul Vest: Village 4, City 2
+Ranger's Girdle: no material with a known source: any level
+Archer's Girdle: no material with a known source: any level
+Guild Bard Bolero: no material with a known source: any level
+Guild Bard Vest: no material with a known source: any level
+Scholar's Blouse: no material with a known source: any level
+Scholar's Vest: no material with a known source: any level
+Rathian Mail: Village 4, City 2
+Rathian Vest: Village 4, City 2
+Gigginox Mail: Village 4, City 2
+Gigginox Vest: Village 4, City 2
+Ingot Mail: Village 5, City 3
+Ingot Vest: Village 5, City 3
+Lagiacrus Mail: Village 5, City 3
+Lagiacrus Vest: Village 5, City 3
+Rathalos Mail: Village 5, City 3
+Rathalos Vest: Village 5, City 3
+Barioth Mail: Village 5, City 3
+Barioth Vest: Village 5, City 3
+Diablos Mail: Village 5, City 3
+Diablos Vest: Village 5, City 3
+Uragaan Mail: Village 5, City 3
+Uragaan Vest: Village 5, City 3
+Agnaktor Mail: Village 5, City 3
+Agnaktor Vest: Village 5, City 3
+Helios Mail: Village 6, City -
+Helios Vest: Village 6, City -
+Selene Mail: Village 6, City -
+Selene Vest: Village 6, City -
+Yamato Muneate: Village -, City 3
+Mutsu Muneate: Village -, City 3
+Hinata Muneate: Village -, City 3
+Amagi Muneate: Village -, City 3
+Leather Mail+: Village -, City 4
+Leather Vest+: Village -, City 4
+Chainmail Armor+: Village -, City 4
+Chainmail Vest+: Village -, City 4
+Loc Lac Shawl+: Village -, City 4
+Loc Lac Vest+: Village -, City 4
+Hunter's Mail+: Village -, City 4
+Hunter's Vest+: Village -, City 4
+Bone Mail+: Village -, City 4
+Bone Vest+: Village -, City 4
+Alloy Mail+: Village -, City 4
+Alloy Vest+: Village -, City 4
+Jaggi Mail+: Village -, City 4
+Jaggi Vest+: Village -, City 4
+Bnahabra Mail+: Village -, City 4
+Bnahabra Vest+: Village -, City 4
+Rhenoplos Mail+: Village -, City 4
+Rhenoplos Vest+: Village -, City 4
+Qurupeco Mail+: Village -, City 4
+Qurupeco Vest+: Village -, City 4
+Ludroth Mail+: Village -, City 4
+Ludroth Vest+: Village -, City 4
+Steel Mail+: Village -, City 5
+Baggi Mail+: Village -, City 5
+Baggi Vest+: Village -, City 5
+Barroth Mail+: Village -, City 4
+Barroth Vest+: Village -, City 4
+Gobul Mail+: Village -, City 4
+Gobul Vest+: Village -, City 4
+Guild Bard Bolero+: no material with a known source: any level
+Guild Bard Vest+: no material with a known source: any level
+Scholar's Blouse+: no material with a known source: any level
+Scholar's Vest+: no material with a known source: any level
+Rathian Mail+: Village -, City 4
+Rathian Vest+: Village -, City 4
+Gigginox Mail+: Village -, City 5
+Gigginox Vest+: Village -, City 5
+Ingot Mail+: Village -, City 5
+Ingot Vest+: Village -, City 5
+Dober Mail: Village -, City 5
+Dober Vest: Village -, City 5
+Lagiacrus Mail+: Village -, City 5
+Lagiacrus Vest+: Village -, City 5
+Rathalos Mail+: Village -, City 5
+Rathalos Vest+: Village -, City 5
+Barioth Mail+: Village -, City 5
+Barioth Vest+: Village -, City 5
+Diablos Mail+: Village -, City 5
+Diablos Vest+: Village -, City 5
+Uragaan Mail+: Village -, City 5
+Uragaan Vest+: Village -, City 5
+Agnaktor Mail+: Village -, City 5
+Agnaktor Vest+: Village -, City 5
+Vangis Mail: Village -, City 5
+Vangis Vest: Village -, City 5
+Damascus Mail: Village -, City 6
+Damascus Vest: Village -, City 6
+Helios Mail+: Village -, City -
+Helios Vest+: Village -, City -
+Selene Mail+: Village -, City -
+Selene Vest+: Village -, City -
+Yamato Muneate+: Village -, City 6
+Mutsu Muneate+: Village -, City 6
+Hinata Muneate+: Village -, City 6
+Amagi Muneate+: Village -, City 6
+Escadora Soul: Village -, City 6
+Escadora Seele: Village -, City 6
+Chakra Necklace: Village -, City 6
+HellHunter Jacket: Village 4, City 2
+HellHunter Leather: Village 4, City 2
+SoulHunter Jacket: Village 4, City 2
+SoulHunter Leather: Village 4, City 2
+Leather Gloves: Village 1, City 1
+Chainmail Gloves: Village 1, City 1
+Hunter's Vambraces: Village 1, City 1
+Hunter's Guards: Village 1, City 1
+Bone Vambraces: Village 2, City 1
+Bone Guards: Village 2, City 1
+Alloy Vambraces: Village 2, City 1
+Alloy Guards: Village 2, City 1
+Jaggi Vambraces: Village 1, City 1
+Jaggi Guards: Village 1, City 1
+Rhenoplos Vambraces: Village 2, City 1
+Rhenoplos Guards: Village 2, City 1
+Qurupeco Vambraces: Village 3, City 1
+Qurupeco Guards: Village 3, City 1
+Ludroth Vambraces: Village 3, City 1
+Ludroth Guards: Village 3, City 1
+Steel Vambraces: Village 4, City 2
+Baggi Vambraces: Village 4, City 2
+Baggi Guards: Village 4, City 2
+Barroth Vambraces: Village 3, City 2
+Barroth Guards: Village 3, City 2
+Gobul Vambraces: Village 4, City 2
+Gobul Guards: Village 4, City 2
+Ranger's Gauntlets: no material with a known source: any level
+Archer's Gauntlets: no material with a known source: any level
+Guild Bard Braces: no material with a known source: any level
+Guild Bard Sleeves: no material with a known source: any level
+Scholar's Gloves: no material with a known source: any level
+Scholar's Sleeves: no material with a known source: any level
+Rathian Vambraces: Village 4, City 2
+Rathian Guards: Village 4, City 2
+Gigginox Vambraces: Village 4, City 2
+Gigginox Guards: Village 4, City 2
+Ingot Vambraces: Village 5, City 3
+Ingot Guards: Village 5, City 3
+Lagiacrus Vambraces: Village 5, City 3
+Lagiacrus Guards: Village 5, City 3
+Rathalos Vambraces: Village 5, City 3
+Rathalos Guards: Village 5, City 3
+Barioth Vambraces: Village 5, City 3
+Barioth Guards: Village 5, City 3
+Diablos Vambraces: Village 5, City 3
+Diablos Guards: Village 5, City 3
+Uragaan Vambraces: Village 5, City 3
+Uragaan Guards: Village 5, City 3
+Agnaktor Vambraces: Village 5, City 3
+Agnaktor Guards: Village 5, City 3
+Helios Vambraces: Village 6, City -
+Helios Guards: Village 6, City -
+Selene Vambraces: Village 6, City -
+Selene Guards: Village 6, City -
+Yamato Kote: Village -, City 3
+Mutsu Kote: Village -, City 3
+Hinata Kote: Village -, City 3
+Amagi Kote: Village -, City 3
+Leather Vambraces+: Village -, City 4
+Leather Guards+: Village -, City 4
+Chainmail Vambraces+: Village -, City 4
+Chainmail Guards+: Village -, City 4
+Hunter's Vambraces+: Village -, City 4
+Hunter's Guards+: Village -, City 4
+Bone Vambraces+: Village -, City 4
+Bone Guards+: Village -, City 4
+Alloy Vambraces+: Village -, City 4
+Alloy Guards+: Village -, City 4
+Jaggi Vambraces+: Village -, City 4
+Jaggi Guards+: Village -, City 4
+Rhenoplos Vambraces+: Village -, City 4
+Rhenoplos Guards+: Village -, City 4
+Qurupeco Vambraces+: Village -, City 4
+Qurupeco Guards+: Village -, City 4
+Ludroth Vambraces+: Village -, City 4
+Ludroth Guards+: Village -, City 4
+Steel Vambraces+: Village -, City 5
+Baggi Vambraces+: Village -, City 5
+Baggi Guards+: Village -, City 5
+Barroth Vambraces+: Village -, City 4
+Barroth Guards+: Village -, City 4
+Gobul Vambraces+: Village -, City 4
+Gobul Guards+: Village -, City 4
+Guild Bard Braces+: no material with a known source: any level
+Guild Bard Sleeves+: no material with a known source: any level
+Scholar's Gloves+: no material with a known source: any level
+Scholar's Sleeves+: no material with a known source: any level
+Rathian Vambraces+: Village -, City 4
+Rathian Guards+: Village -, City 4
+Gigginox Vambraces+: Village -, City 5
+Gigginox Guards+: Village -, City 5
+Ingot Vambraces+: Village -, City 5
+Ingot Guards+: Village -, City 5
+Dober Vambraces: Village -, City 5
+Dober Guards: Village -, City 5
+Lagiacrus Vambraces+: Village -, City 5
+Lagiacrus Guards+: Village -, City 5
+Rathalos Vambraces+: Village -, City 5
+Rathalos Guards+: Village -, City 5
+Barioth Vambraces+: Village -, City 5
+Barioth Guards+: Village -, City 5
+Diablos Vambraces+: Village -, City 4
+Diablos Guards+: Village -, City 4
+Uragaan Vambraces+: Village -, City 5
+Uragaan Guards+: Village -, City 5
+Agnaktor Vambraces+: Village -, City 5
+Agnaktor Guards+: Village -, City 5
+Vangis Vambraces: Village -, City 4
+Vangis Guards: Village -, City 4
+Damascus Vambraces: Village -, City 6
+Damascus Guards: Village -, City 6
+Helios Vambraces+: Village -, City -
+Helios Guards+: Village -, City -
+Selene Vambraces+: Village -, City -
+Selene Guards+: Village -, City -
+Yamato Kote+: Village -, City 6
+Mutsu Kote+: Village -, City 6
+Hinata Kote+: Village -, City 6
+Amagi Kote+: Village -, City 6
+Escadora Arms: Village -, City 6
+Escadora Arma: Village -, City 6
+Chakra Bracelet: Village -, City 6
+Leather Belt: Village 1, City 1
+Piscine Belt: Village 1, City 1
+Chainmail Belt: Village 1, City 1
+Loc Lac Kilt: Village 1, City 1
+Hunter's Faulds: Village 2, City 1
+Hunter's Coat: Village 2, City 1
+Bone Faulds: Village 1, City 1
+Bone Coat: Village 1, City 1
+Alloy Coil: Village 2, City 1
+Alloy Coat: Village 2, City 1
+Jaggi Faulds: Village 2, City 1
+Jaggi Coat: Village 2, City 1
+Bnahabra Coil: Village 3, City 1
+Bnahabra Coat: Village 3, City 1
+Rhenoplos Coil: Village 2, City 1
+Rhenoplos Coat: Village 2, City 1
+Qurupeco Coil: Village 3, City 1
+Qurupeco Coat: Village 3, City 1
+Ludroth Faulds: Village 3, City 1
+Ludroth Coat: Village 3, City 1
+Steel Faulds: Village 4, City 2
+Baggi Coil: Village 4, City 2
+Baggi Coat: Village 4, City 2
+Barroth Faulds: Village 3, City 2
+Barroth Coat: Village 3, City 2
+Gobul Faulds: Village 4, City 2
+Gobul Coat: Village 4, City 2
+Ranger's Faulds: no material with a known source: any level
+Archer's Bandolier: no material with a known source: any level
+Guild Bard Coil: no material with a known source: any level
+Guild Bard Coat: no material with a known source: any level
+Scholar's Skirt: no material with a known source: any level
+Scholar's Mini: no material with a known source: any level
+Rathian Faulds: Village 4, City 2
+Rathian Coat: Village 4, City 2
+Gigginox Faulds: Village 4, City 2
+Gigginox Coat: Village 4, City 2
+Ingot Coil: Village 5, City 3
+Ingot Coat: Village 5, City 3
+Lagiacrus Faulds: Village 5, City 3
+Lagiacrus Coat: Village 5, City 3
+Rathalos Faulds: Village 5, City 3
+Rathalos Coat: Village 5, City 3
+Barioth Faulds: Village 5, City 3
+Barioth Coat: Village 5, City 3
+Uragaan Faulds: Village 5, City 3
+Uragaan Coat: Village 5, City 3
+Agnaktor Faulds: Village 5, City 3
+Agnaktor Coat: Village 5, City 3
+Helios Coil: Village 6, City -
+Helios Coat: Village 6, City -
+Selene Coil: Village 6, City -
+Selene Coat: Village 6, City -
+Yamato Koshiate: Village -, City 3
+Mutsu Koshiate: Village -, City 3
+Hinata Koshiate: Village -, City 3
+Amagi Koshiate: Village -, City 3
+Leather Faulds+: Village -, City 4
+Leather Coat+: Village -, City 4
+Piscine Belt+: Village -, City 4
+Piscine Tank+: Village -, City 4
+Chainmail Faulds+: Village -, City 4
+Chainmail Coat+: Village -, City 4
+Loc Lac Kilt+: Village -, City 4
+Loc Lac Coat+: Village -, City 4
+Hunter's Faulds+: Village -, City 4
+Hunter's Coat+: Village -, City 4
+Bone Faulds+: Village -, City 4
+Bone Coat+: Village -, City 4
+Alloy Faulds+: Village -, City 4
+Alloy Coat+: Village -, City 4
+Jaggi Faulds+: Village -, City 4
+Jaggi Coat+: Village -, City 4
+Bnahabra Faulds+: Village -, City 4
+Bnahabra Coat+: Village -, City 4
+Rhenoplos Coil+: Village -, City 4
+Rhenoplos Coat+: Village -, City 4
+Qurupeco Coil+: Village -, City 4
+Qurupeco Coat+: Village -, City 4
+Ludroth Faulds+: Village -, City 4
+Ludroth Coat+: Village -, City 4
+Steel Coil+: Village -, City 5
+Baggi Coil+: Village -, City 5
+Baggi Coat+: Village -, City 5
+Barroth Faulds+: Village -, City 4
+Barroth Coat+: Village -, City 4
+Gobul Faulds+: Village -, City 4
+Gobul Coat+: Village -, City 4
+Guild Bard Coil+: no material with a known source: any level
+Guild Bard Coat+: no material with a known source: any level
+Scholar's Skirt+: no material with a known source: any level
+Scholar's Mini+: no material with a known source: any level
+Rathian Faulds+: Village -, City 4
+Rathian Coat+: Village -, City 4
+Gigginox Faulds+: Village -, City 5
+Gigginox Coat+: Village -, City 5
+Ingot Coil+: Village -, City 5
+Ingot Coat+: Village -, City 5
+Dober Coil: Village -, City 5
+Dober Coat: Village -, City 5
+Lagiacrus Faulds+: Village -, City 5
+Lagiacrus Coat+: Village -, City 5
+Rathalos Faulds+: Village -, City 5
+Rathalos Coat+: Village -, City 5
+Barioth Faulds+: Village -, City 5
+Barioth Coat+: Village -, City 5
+Uragaan Faulds+: Village -, City 5
+Uragaan Coat+: Village -, City 5
+Agnaktor Faulds+: Village -, City 5
+Agnaktor Coat+: Village -, City 5
+Vangis Coil: Village -, City 5
+Vangis Coat: Village -, City 5
+Damascus Coil: Village -, City 6
+Damascus Coat: Village -, City 6
+Helios Coil+: Village -, City -
+Helios Coat+: Village -, City -
+Selene Coil+: Village -, City -
+Selene Coat+: Village -, City -
+Yamato Koshiate+: Village -, City 6
+Mutsu Koshiate+: Village -, City 6
+Hinata Koshiate+: Village -, City 6
+Amagi Koshiate+: Village -, City 6
+Escadora Might: Village -, City 6
+Escadora Force: Village -, City 6
+Chakra Waistlet: Village -, City 6
+Leather Pants: Village 1, City 1
+Piscine Leggings: Village 1, City 1
+Chainmail Pants: Village 1, City 1
+Loc Lac Boots: Village 1, City 1
+Hunter's Greaves: Village 1, City 1
+Hunter's Leggings: Village 1, City 1
+Bone Greaves: Village 2, City 1
+Bone Leggings: Village 2, City 1
+Alloy Greaves: Village 2, City 1
+Alloy Leggings: Village 2, City 1
+Jaggi Greaves: Village 2, City 1
+Jaggi Leggings: Village 2, City 1
+Bnahabra Boots: Village 3, City 1
+Bnahabra Pants: Village 3, City 1
+Rhenoplos Greaves: Village 3, City 1
+Rhenoplos Leggings: Village 3, City 1
+Qurupeco Greaves: Village 3, City 1
+Qurupeco Leggings: Village 3, City 1
+Ludroth Greaves: Village 2, City 1
+Ludroth Leggings: Village 2, City 1
+Baggi Greaves: Village 4, City 2
+Baggi Leggings: Village 4, City 2
+Barroth Greaves: Village 3, City 2
+Barroth Leggings: Village 3, City 2
+Gobul Greaves: Village 4, City 2
+Gobul Leggings: Village 4, City 2
+Ranger's Espadrilles: no material with a known source: any level
+Archer's Espadrilles: no material with a known source: any level
+Guild Bard Boots: no material with a known source: any level
+Guild Bard Gaiters: no material with a known source: any level
+Scholar's Socks: no material with a known source: any level
+Scholar's Sandals: no material with a known source: any level
+Rathian Greaves: Village 3, City 1
+Rathian Leggings: Village 3, City 1
+Gigginox Greaves: Village 4, City 2
+Gigginox Leggings: Village 4, City 2
+Ingot Greaves: Village 5, City 3
+Ingot Leggings: Village 5, City 3
+Lagiacrus Greaves: Village 5, City 3
+Lagiacrus Leggings: Village 5, City 3
+Rathalos Greaves: Village 5, City 3
+Rathalos Leggings: Village 5, City 3
+Barioth Greaves: Village 5, City 3
+Barioth Leggings: Village 5, City 3
+Uragaan Greaves: Village 5, City 3
+Uragaan Leggings: Village 5, City 3
+Agnaktor Greaves: Village 5, City 3
+Agnaktor Leggings: Village 5, City 3
+Helios Greaves: Village 6, City -
+Helios Leggings: Village 6, City -
+Selene Greaves: Village 6, City -
+Selene Leggings: Village 6, City -
+Yamato Gusoku: Village -, City 3
+Mutsu Gusoku: Village -, City 3
+Hinata Hakama: Village -, City 3
+Amagi Hakama: Village -, City 3
+Leather Greaves+: Village -, City 4
+Leather Leggings+: Village -, City 4
+Piscine Leggings+: Village -, City 4
+Piscine Pants+: Village -, City 4
+Chainmail Greaves+: Village -, City 4
+Chainmail Leggings+: Village -, City 4
+Loc Lac Boots+: Village -, City 4
+Loc Lac Gaiters+: Village -, City 4
+Hunter's Greaves+: Village -, City 4
+Hunter's Leggings+: Village -, City 4
+Bone Greaves+: Village -, City 4
+Bone Leggings+: Village -, City 4
+Alloy Greaves+: Village -, City 4
+Alloy Leggings+: Village -, City 4
+Jaggi Greaves+: Village -, City 4
+Jaggi Leggings+: Village -, City 4
+Bnahabra Greaves+: Village -, City 4
+Bnahabra Leggings+: Village -, City 4
+Rhenoplos Greaves+: Village -, City 4
+Rhenoplos Leggings+: Village -, City 4
+Qurupeco Greaves+: Village -, City 4
+Qurupeco Leggings+: Village -, City 4
+Ludroth Greaves+: Village -, City 4
+Ludroth Leggings+: Village -, City 4
+Baggi Greaves+: Village -, City 5
+Baggi Leggings+: Village -, City 5
+Barroth Greaves+: Village -, City 4
+Barroth Leggings+: Village -, City 4
+Gobul Greaves+: Village -, City 4
+Gobul Leggings+: Village -, City 4
+Guild Bard Boots+: no material with a known source: any level
+Guild Bard Gaiters+: no material with a known source: any level
+Scholar's Socks+: no material with a known source: any level
+Scholar's Sandals+: no material with a known source: any level
+Rathian Greaves+: Village -, City 4
+Rathian Leggings+: Village -, City 4
+Gigginox Greaves+: Village -, City 5
+Gigginox Leggings+: Village -, City 5
+Ingot Greaves+: Village -, City 5
+Ingot Leggings+: Village -, City 5
+Dober Greaves: Village -, City 5
+Dober Leggings: Village -, City 5
+Lagiacrus Greaves+: Village -, City 5
+Lagiacrus Leggings+: Village -, City 5
+Rathalos Greaves+: Village -, City 5
+Rathalos Leggings+: Village -, City 5
+Barioth Greaves+: Village -, City 5
+Barioth Leggings+: Village -, City 5
+Uragaan Greaves+: Village -, City 5
+Uragaan Leggings+: Village -, City 5
+Agnaktor Greaves+: Village -, City 5
+Agnaktor Leggings+: Village -, City 5
+Vangis Greaves: Village -, City 6
+Vangis Leggings: Village -, City 6
+Damascus Greaves: Village -, City 6
+Damascus Leggings: Village -, City 6
+Helios Greaves+: Village -, City -
+Helios Leggings+: Village -, City -
+Selene Greaves+: Village -, City -
+Selene Leggings+: Village -, City -
+Yamato Gusoku+: Village -, City 6
+Mutsu Gusoku+: Village -, City 6
+Hinata Hakama+: Village -, City 6
+Amagi Hakama+: Village -, City 6
+Escadora Scale: Village -, City 6
+Escadora Scala: Village -, City 6
+Chakra Anklet: Village -, City 6
+Black Leather Pants: Village 4, City 2
+Leather Headgear: Village 1, City 1
+Piscine Mask: Village 1, City 1
+Chainmail Headgear: Village 1, City 1
+Hunter's Helm: Village 2, City 1
+Hunter's Cap: Village 2, City 1
+Bone Helm: Village 1, City 1
+Bone Cap: Village 1, City 1
+Alloy Helm: Village 2, City 1
+Alloy Cap: Village 2, City 1
+Jaggi Helm: Village 2, City 1
+Jaggi Cap: Village 2, City 1
+Rhenoplos Helm: Village 2, City 1
+Rhenoplos Cap: Village 2, City 1
+Qurupeco Helm: Village 3, City 1
+Qurupeco Cap: Village 3, City 1
+Ludroth Helm: Village 3, City 1
+Ludroth Cap: Village 3, City 1
+Baggi Helm: Village 4, City 2
+Baggi Cap: Village 4, City 2
+Barroth Helm: Village 3, City 2
+Barroth Cap: Village 3, City 2
+Gobul Helm: Village 4, City 2
+Gobul Cap: Village 4, City 2
+Ranger's Headgear: no material with a known source: any level
+Archer's Turban: no material with a known source: any level
+Guild Bard Lobos: no material with a known source: any level
+Guild Bard Hat: no material with a known source: any level
+Scholar's Beret: no material with a known source: any level
+Scholar's Cap: no material with a known source: any level
+Rathian Helm: Village 4, City 2
+Rathian Cap: Village 4, City 2
+Gigginox Helm: Village 4, City 2
+Gigginox Cap: Village 4, City 2
+Ingot Helm: Village 5, City 3
+Ingot Cap: Village 5, City 3
+Lagiacrus Helm: Village 5, City 3
+Lagiacrus Cap: Village 5, City 3
+Rathalos Helm: Village 5, City 3
+Rathalos Cap: Village 5, City 3
+Barioth Helm: Village 5, City 3
+Barioth Cap: Village 5, City 3
+Diablos Helm: Village 5, City 3
+Diablos Cap: Village 5, City 3
+Uragaan Helm: Village 5, City 3
+Uragaan Cap: Village 5, City 3
+Agnaktor Helm: Village 5, City 3
+Agnaktor Cap: Village 5, City 3
+Helios Helm: Village 6, City -
+Helios Cap: Village 6, City -
+Selene Helm: Village 6, City -
+Selene Cap: Village 6, City -
+Yamato Kabuto: Village -, City 3
+Mutsu Eboshi: Village -, City 3
+Hinata Hachigane: Village -, City 3
+Amagi Hachigane: Village -, City 3
+Leather Helm+: Village -, City 4
+Leather Cap+: Village -, City 4
+Piscine Mask+: Village -, City 4
+Piscine Snorkel+: Village -, City 4
+Chainmail Helm+: Village -, City 4
+Chainmail Cap+: Village -, City 4
+Hunter's Helm+: Village -, City 4
+Hunter's Cap+: Village -, City 4
+Bone Helm+: Village -, City 4
+Bone Cap+: Village -, City 4
+Alloy Helm+: Village -, City 4
+Alloy Cap+: Village -, City 4
+Jaggi Helm+: Village -, City 4
+Jaggi Cap+: Village -, City 4
+Rhenoplos Helm+: Village -, City 4
+Rhenoplos Cap+: Village -, City 4
+Qurupeco Helm+: Village -, City 4
+Qurupeco Cap+: Village -, City 4
+Ludroth Helm+: Village -, City 4
+Ludroth Cap+: Village -, City 4
+Baggi Helm+: Village -, City 5
+Baggi Cap+: Village -, City 5
+Barroth Helm+: Village -, City 4
+Barroth Cap+: Village -, City 4
+Gobul Helm+: Village -, City 4
+Gobul Cap+: Village -, City 4
+Guild Bard Lobos+: no material with a known source: any level
+Guild Bard Hat+: no material with a known source: any level
+Scholar's Beret+: no material with a known source: any level
+Scholar's Cap+: no material with a known source: any level
+Rathian Helm+: Village -, City 4
+Rathian Cap+: Village -, City 4
+Gigginox Helm+: Village -, City 5
+Gigginox Cap+: Village -, City 5
+Ingot Helm+: Village -, City 5
+Ingot Cap+: Village -, City 5
+Dober Helm: Village -, City 5
+Dober Cap: Village -, City 5
+Lagiacrus Helm+: Village -, City 5
+Lagiacrus Cap+: Village -, City 5
+Rathalos Helm+: Village -, City 5
+Rathalos Cap+: Village -, City 5
+Barioth Helm+: Village -, City 5
+Barioth Cap+: Village -, City 5
+Diablos Helm+: Village -, City 5
+Diablos Cap+: Village -, City 5
+Uragaan Helm+: Village -, City 5
+Uragaan Cap+: Village -, City 5
+Agnaktor Helm+: Village -, City 5
+Agnaktor Cap+: Village -, City 5
+Vangis Helm: Village -, City 6
+Vangis Cap: Village -, City 6
+Damascus Helm: Village -, City 6
+Damascus Cap: Village -, City 6
+Helios Helm+: Village -, City -
+Helios Cap+: Village -, City -
+Selene Helm+: Village -, City -
+Selene Cap+: Village -, City -
+Yamato Kabuto+: Village -, City 6
+Mutsu Eboshi+: Village -, City 6
+Hinata Hachigane+: Village -, City 6
+Amagi Hachigane+: Village -, City 6
+Escadora Wisdom: Village -, City 6
+Escadora Sagesse: Village -, City 6
+Chakra Earring: Village -, City 6
+Skull Mask: Village 5, City 3
+Jaggi Mask: Village 2, City 1
+Wyvernking Eyepatch: no material with a known source: any level
+Shadow Shades: Village 4, City 2
+Blast Earring: no material with a known source: any level
+Pursuit Earring: no material with a known source: any level
+Hawkeye Earring: no material with a known source: any level
+Grace Earring: no material with a known source: any level
+Sword Saint Earring: no material with a known source: any level
+Barrage Earring: no material with a known source: any level
+Antidote Jewel: Village 1, City 1
+Antidote Jewel+: Village 4, City 2
+Paralysis Jewel: Village 1, City 1
+Paralysis Jewel+: Village 4, City 2
+Pep Jewel: Village 4, City 2
+Pep Jewel+: Village 4, City 2
+Steadfast Jewel: Village 1, City 1
+Steadfast Jewel+: Village 4, City 2
+Weather Jewel: Village 2, City 1
+Weather Jewel+: Village 3, City 1
+Ninja Jewel: Village 4, City 2
+Vitality Jewel: Village 1, City 1
+Recovery Jewel: Village 1, City 1
+Resurgence Jewel: Village -, City 3
+Razor Jewel: Village 3, City 2
+Cutter Jewel: Village -, City 4
+Handicraft Jewel: Village 6, City -
+Architect Jewel: Village -, City 5
+Fencer Jewel: Village -, City 5
+Swordsman Jewel: Village -, City 5
+Expert Jewel: Village 1, City 1
+Master Jewel: Village 5, City 3
+Hermit Jewel: Village -, City 5
+Grinder Jewel: Village 2, City 1
+Stone Wall Jewel: Village 3, City 2
+Iron Wall Jewel: Village -, City 5
+Shield Jewel: Village 5, City 3
+Aegis Jewel: Village -, City 5
+Quickload Jewel: Village 5, City 3
+Flashload Jewel: Village -, City 5
+Absorber Jewel: Village 5, City 3
+FlinchFree Jewel: Village -, City 5
+Forceshot Jewel: Village 3, City 3
+Forceshot Jewel+: Village -, City 5
+Pierce Jewel: Village 5, City 3
+Pierce Jewel+: Village -, City 5
+Pellet Jewel: Village 4, City 2
+Pellet Jewel+: Village -, City 5
+ShotPlus Jewel: Village 3, City 2
+ShotPlus Jewel+: Village -, City 4
+PiercPlus Jewel: Village 5, City 3
+PiercPlus Jewel+: Village -, City 5
+PelletPlus Jewel: Village 3, City 2
+CragPlus Jewel: Village 3, City 2
+ClustPlus Jewel: Village -, City 3
+Disabler Jewel: Village 4, City 2
+Disabler Jewel+: Village -, City 5
+Element Jewel: Village 3, City 3
+Element Jewel+: Village -, City 5
+Bombardier Jewel: Village 5, City 3
+Lite Eater Jewel: Village 2, City 1
+Hungerless Jewel: Village 3, City 2
+Metabolism Jewel: Village 2, City 1
+Attack Jewel: Village 1, City 1
+Assault Jewel: Village 5, City 3
+Onslaught Jewel: Village -, City 4
+Defense Jewel: Village 3, City 1
+Turtle Jewel: Village 5, City 3
+Protection Jewel: Village 3, City 2
+Asylum Jewel: Village -, City 4
+Earplug Jewel: Village 3, City 2
+Silencer Jewel: Village -, City 5
+Alarm Jewel: Village 1, City 1
+Friendship Jewel: Village 3, City 1
+Alliance Jewel: Village -, City 4
+Transportr Jewel: Village 1, City 1
+Crimson Jewel: Village 1, City 1
+Torrent Jewel: Village 1, City 1
+Storm Jewel: Village 4, City 2
+Glacier Jewel: Village 2, City 1
+Dragonbane Jewel: Village -, City 4
+Breeze Jewel: Village 1, City 1
+Warmth Jewel: Village 1, City 1
+Sandbag Jewel: Village 5, City 3
+Anchor Jewel: Village -, City 4
+Map Jewel: Village 1, City 1
+Gathering Jewel: Village 1, City 1
+Spree Jewel: Village 1, City 1
+Blessing Jewel: Village 1, City 1
+Fate Jewel: Village -, City 4
+Destiny Jewel: Village -, City 6
+Fisher Jewel: Village 1, City 1
+Psychic Jewel: Village 3, City 2
+Medicine Jewel: Village 3, City 1
+Panacea Jewel: Village -, City 4
+Professor Jewel: Village 2, City 1
+Factory Jewel: Village 1, City 1
+Evade Jewel: Village 5, City 3
+Lightfoot Jewel: Village -, City 5
+Crisis Jewel: Village 3, City 2
+Peril Jewel: Village -, City 4
+Enduring Jewel: Village 1, City 1
+Sprinter Jewel: Village 3, City 2
+Marathon Jewel: Village -, City 5
+Chamber Jewel: Village 6, City -
+Magazine Jewel: Village -, City 5
+Sniper Jewel: Village 1, City 1
+Gobbler Jewel: Village 4, City 2
+Voracious Jewel: Village -, City 5
+Carver Jewel: Village -, City 4
+Looter Jewel: Village -, City 6
+Footing Jewel: Village 5, City 3
+Tectonic Jewel: Village -, City 4
+BBQ Jewel: Village 1, City 1
+Jumping Jewel: Village -, City 5
+Leaping Jewel: Village -, City 5
+Draw Jewel: Village 5, City 3
+Critical Jewel: Village -, City 5
+TrapMaster Jewel: Village 1, City 1
+Workout Jewel: Village 3, City 2
+Physique Jewel: Village -, City 5
+Tranq Jewel: Village -, City 4
+Capture Jewel: Village -, City 6
+Perception Jewel: Village 1, City 1
+Charger Jewel: Village 4, City 2
+Dynamo Jewel: Village -, City 5
+Fresh Air Jewel: Village 1, City 1
+Upstream Jewel: Village 2, City 1
+Swimmer Jewel: Village 1, City 1
+Diver Jewel: Village -, City 4
+Gambit Jewel: Village 5, City 3
+Checkmate Jewel: Village -, City 5
+Resistor Jewel: Village -, City 6
+Release Jewel: Village -, City 5
+Catalyst Jewel: Village -, City 6
+Guts Jewel: Village 3, City 2
+Fortitude Jewel: Village -, City 5
+Salvo Jewel: Village -, City 5
+Fusillade Jewel: Village -, City 6
+Dung Jewel: Village 1, City 1
+Torchlight Jewel: Village 5, City 3
 

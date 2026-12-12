@@ -39,10 +39,10 @@ Plain JavaScript, no build step, served from `docs/`.
 
 ## Data
 
-    node scripts/build-data.mjs       # docs/data/*.js from MHTri-Extract/out/equip and the Charm Tables app's data.js
+    node scripts/build-data.mjs       # docs/data/*.js from mh-rom-tools/out/tri and the Charm Tables app's data.js
 
-The bundle in `MHTri-Extract/out/equip` is written by `MHTri-Extract/tools/build_tri_equip.py`, which reads the
-game's own tables. `docs/data/build-report.txt` lists what is assumed or not known.
+The bundle in `mh-rom-tools/out/tri` is a copy of what `MHTri-Extract/tools/build_tri_equip.py`,
+`build_tri_quests.py` and `build_tri_drops.py` read from the game's own tables. `docs/data/build-report.txt` lists what is assumed or not known.
 
 ## Tests
 
@@ -51,8 +51,10 @@ game's own tables. `docs/data/build-report.txt` lists what is assumed or not kno
 
 ## Known limits
 
-- No quest-level limit: where each material comes from has not been read from the game, so every piece and
-  decoration is searched whatever the hunter's progress.
+- Quest-level limits (Village 1-6 stars, City 1-6 stars) are worked out per piece and per decoration from the
+  game's quest, monster and gathering data by `scripts/ranks.mjs`. The assumptions are listed at the top of that
+  file and in the build report. Materials with no source there (Arena coins, trade and farm items) do not hold a
+  piece back.
 - 15 pieces have no smithy recipe (the game gives them another way); their materials show as N/A.
 - The top defense shown is the higher of the two top upgrade levels the game has.
 - "Given by the most charm rolls" counts every charm alike.

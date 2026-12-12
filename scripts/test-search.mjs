@@ -243,12 +243,15 @@ const REQUESTS = [
   { names: ["HG Earplugs", "Sharpness +1", "Attack Up (S)"], cls: 1, weaponSlots: 2, table: 0 },
   { names: ["Guard +2", "Attack Up (M)"], cls: 1, weaponSlots: 1, noNegative: true },
   { names: ["Attack Up (S)"], cls: 1, gender: 2 },
+  { names: ["Attack Up (S)"], cls: 1, village: 0, port: 2 },
+  { names: ["Attack Up (S)"], cls: 1, village: 4, port: 0 },
+  { names: ["Attack Up (L)", "Sharpness +1"], cls: 1, weaponSlots: 1, village: 6, port: 3, table: 0 },
   { names: ["Attack Up (L)", "Evasion +2", "Sharpness +1", "Razor Sharp", "HG Earplugs"], cls: 1, weaponSlots: 3, table: 0 },
 ];
 for (const req of ONLY === "1" ? [] : REQUESTS) {
   let want;
   try { want = req.names.map(skill); } catch (e) { ok(false, `${e.message} (the request list uses the ladders' own names)`); continue; }
-  const q = { want, cls: req.cls, gender: req.gender || 1, weaponSlots: req.weaponSlots || 0, barrelSlots: req.barrelSlots || 0, village: req.village == null ? 9 : req.village, port: req.port == null ? 8 : req.port, table: req.table || 0, talismans: req.table == null ? "none" : "two",
+  const q = { want, cls: req.cls, gender: req.gender || 1, weaponSlots: req.weaponSlots || 0, barrelSlots: req.barrelSlots || 0, village: req.village == null ? 6 : req.village, port: req.port == null ? 6 : req.port, table: req.table || 0, talismans: req.table == null ? "none" : "two",
     noNegative: !!req.noNegative, pins: {}, exclude: [], owned: null };
   const stats = {};
   const t0 = Date.now();
@@ -266,7 +269,7 @@ for (const req of ONLY === "1" ? [] : REQUESTS) {
 // wanted skills must show up as an extra skill in the list.
 for (const names of ONLY === "1" ? [] : [["Sharpness +1", "Earplugs", "Attack Up (S)"], ["Evasion +1", "Guard +1"]]) {
   const want = names.map(skill), wanted = new Set(want.map(w => w[0]));
-  const base = { want, cls: 1, gender: 1, weaponSlots: 1, barrelSlots: 0, village: 9, port: 8, table: 0, talismans: "none", noNegative: false, pins: {}, exclude: [], owned: null };
+  const base = { want, cls: 1, gender: 1, weaponSlots: 1, barrelSlots: 0, village: 6, port: 6, table: 0, talismans: "none", noNegative: false, pins: {}, exclude: [], owned: null };
   const got = new Set(), stats = {};
   const q = Object.assign({}, base, { extras: true });
   for (const r of SSGuard.checked(SSSearch.search(DATA, q, { limit: 300 }, stats), q, DATA, stats))

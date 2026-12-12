@@ -14,7 +14,9 @@ Plain JS, no build step, served from `docs/`. A port of `C:\Coding Repos\mh3u-eq
 - No save reading. Never commit game files, keys or saves.
 - Game rules that differ from the other finders: 8 active skills, a step with no skill takes no place;
   a bowgun has two slot containers (stock 0-2 as `weapon`, barrel 0-1 as `barrel`).
-- The data has no made-when levels (every `a` is "0000000000"); `scripts/ranks.mjs` only serves the tests.
+- Quest levels: Village 0-6 and City 0-6 stars (`query.village`, `query.port`). `scripts/ranks.mjs` works out
+  each recipe's made-when string from the bundle's quests, monsters and gathering.
+- Data bundle: `C:\Coding Repos\mh-rom-tools\out\tri`. Decode notes: `F:\Monster Hunter Extractions\MHTri-Extract\notes`.
 - UI text is the game's own names. No CDN or external runtime dependency.
 - The MHFU font clips descenders: selects and inputs keep line-height 1.4 and a min-height, never a fixed height.
 - To-dos go in `C:\Coding Repos\MHGU-TASKS.md`, not in this repo.

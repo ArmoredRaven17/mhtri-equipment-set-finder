@@ -28,10 +28,10 @@
 
   // ---- which pieces may be used -------------------------------------
   // Can a piece or decoration be made at the query's quest levels? `a` is
-  // a made-when string in the shape of the MH3U finder's (ten base-13
-  // digits). Where each MH Tri material comes from has not been read from
-  // the game, so every piece and decoration is "0000000000": allowed at any
-  // level, and the page offers no level limit.
+  // its made-when string (build-data.mjs): per village level 0..9 (MH Tri
+  // uses 0..6), the least city level that unlocks it. query.village 0 none,
+  // 1-6 stars; query.port (the city) 0 none, 1-3 stars Low Rank, 4-6 stars
+  // High Rank.
   const unlocked = (a, query) =>
     (query.port == null ? 8 : query.port) >= parseInt(a[query.village == null ? 9 : query.village], 13);
 

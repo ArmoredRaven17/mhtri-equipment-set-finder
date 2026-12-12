@@ -107,8 +107,7 @@
   // query = {
   //   want: [[treeId, threshold], ...], cls: 1 Blademaster | 2 Gunner,
   //   gender: 1 Male | 2 Female, weaponSlots: 0-3 (a bowgun's stock: 0-2), barrelSlots: 0-1 (a bowgun's barrel),
-  //   village, port: quest levels in the shape of the MH3U finder's; MH Tri's
-  //     data has no made-when level, so every piece passes at any value,
+  //   village: 0 none | 1-6 stars, port (the city): 0 none | 1-3 Low Rank | 4-6 High Rank,
   //   talismans: "none" | "slots" a stand-in for any talisman with that many slots |
   //     "one" also talismans with one skill | "two" every talisman | "user" only the hunter's own, mine: [ids],
   //   table: 0 (MH Tri has one charm table; kept for the shared shape),

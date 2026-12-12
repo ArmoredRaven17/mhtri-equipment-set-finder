@@ -1,8 +1,8 @@
 // test-engine.mjs — the checker on made-up tables and on the real data.
 //   node scripts/test-engine.mjs
 import { DATA, SSEngine, makeSkills, ok, done } from "./load.mjs";
-// The made-up tables carry made-when levels (ranks.mjs) to exercise that
-// rule; MH Tri's own data has none.
+// The made-up tables carry made-when levels (ranks.mjs) on a 9 / 8 scale to
+// exercise that rule; MH Tri's own levels are Village 0-6 and City 0-6.
 
 import { region, encode, withTop } from "./ranks.mjs";
 const A = (vm, gm) => encode(withTop(region(vm, gm))); // made from village level vm or port level gm
@@ -155,6 +155,20 @@ const Q = o => Object.assign({ want: [], cls: 1, gender: 2, weaponSlots: 0, vill
   for (const s of ["head", "chest", "arms", "waist", "legs"]) for (const id of Object.keys(DATA.armor[s])) if (!M[s][id]) none++;
   ok(none === 15 && !M.head[byName("head", "Earring of Fate")], "15 pieces with no recipe (" + none + ")");
   ok(JSON.stringify(M.chest[byName("chest", "Leather Vest")].map((x, i) => (i % 2 ? x : M.items[x]))) === JSON.stringify(["Warm Pelt", 1]), "Leather Vest is made from Warm Pelt x1");
+  // Quest levels: Village 0-6 stars, City 0-6 stars.
+  {
+    const QL = (v, c) => ({ want: [], cls: 1, gender: 1, weaponSlots: 0, village: v, port: c, talismans: "none", noNegative: false, pins: {}, exclude: [], owned: null });
+    const wear = (slot, name) => ({ weapon: { slots: 0, decos: [] }, pieces: Object.assign({ head: null, chest: null, arms: null, waist: null, legs: null }, { [slot]: P(byName(slot, name, DATA.armor[slot][byName(slot, name, 1)] ? 1 : undefined)) }) });
+    const at = (slot, name, v, c) => SSEngine.verify(wear(slot, name), QL(v, c), DATA).ok;
+    ok(at("chest", "Leather Vest", 1, 0) && at("chest", "Leather Vest", 0, 1) && !at("chest", "Leather Vest", 0, 0), "Leather Vest: from 1 star on either list, not with no quests at all");
+    ok(!at("chest", "Rathalos Mail", 4, 2) && at("chest", "Rathalos Mail", 5, 0) && at("chest", "Rathalos Mail", 0, 3), "Rathalos Mail: Village 5 stars or City 3 stars");
+    ok(!at("chest", "Rathalos Mail+", 6, 4) && at("chest", "Rathalos Mail+", 0, 5), "Rathalos Mail+: High Rank, City 5 stars");
+    ok(at("head", "Earring of Fate", 0, 0), "a piece with no recipe is searched at any level");
+    let top = 0, total = 0;
+    for (const s of ["head", "chest", "arms", "waist", "legs"]) for (const a of Object.values(DATA.armor[s])) { total++; if (parseInt(a.a[6], 13) <= 6) top++; }
+    ok(top === total, "every piece is searched at Village 6 stars and City 6 stars");
+    ok(Object.values(DATA.decos).every(d => /^[0-9a-c]{10}$/.test(d.a) && parseInt(d.a[6], 13) <= 6), "every decoration too");
+  }
   // Talismans: one table; one talisman totalled with armor.
   const stand = Object.keys(DATA.armor.talisman).map(Number).filter(id => DATA.armor.talisman[id].any);
   ok(stand.length === 3 && stand.every(id => { const a = DATA.armor.talisman[id]; return a.n === "Any Talisman" && !a.sk.length && a.s > 0 && Object.keys(a.tw).join() === "1"; }), "three stand-ins for any talisman with 1, 2, 3 slots");
@@ -167,7 +181,7 @@ const Q = o => Object.assign({ want: [], cls: 1, gender: 2, weaponSlots: 0, vill
   ok(one != null, "an Attack talisman");
   const b = { weapon: { slots: 0, decos: [] }, pieces: { head: null, chest: P(byName("chest", "Rathalos Mail", 1)), arms: null, waist: null, legs: P(byName("legs", "Guild Bard Boots")), talisman: P(one) } };
   ok(SSEngine.compute(b, DATA).treePoints[tree("Attack")] === 4 + DATA.armor.talisman[one].sk[0][1], "the talisman's points are not doubled by Torso Up");
-  const Q3 = o => Object.assign({ want: [], cls: 1, gender: 1, weaponSlots: 0, village: 9, port: 8, talismans: "two", table: 0, noNegative: false, pins: {}, exclude: [], owned: null }, o);
+  const Q3 = o => Object.assign({ want: [], cls: 1, gender: 1, weaponSlots: 0, village: 6, port: 6, talismans: "two", table: 0, noNegative: false, pins: {}, exclude: [], owned: null }, o);
   ok(SSEngine.verify(b, Q3({}), DATA).ok && !SSEngine.verify(b, Q3({ talismans: "none" }), DATA).ok, "a talisman passes when asked for, and fails with no talisman asked");
   ok(!SSEngine.verify(b, Q3({ gender: 2 }), DATA).ok, "Guild Bard Boots are not for a female hunter");
   // The five choices: none, slots only, one skill, two skills, the hunter's own.

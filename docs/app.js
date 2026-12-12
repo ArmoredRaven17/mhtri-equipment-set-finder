@@ -9,6 +9,9 @@
   const KIND = { head: "Head", chest: "Chest", arms: "Arms", waist: "Waist", legs: "Legs", talisman: "Talisman", weapon: "Weapon", stock: "Stock", barrel: "Barrel" };
   const ICON = { head: "head", chest: "body", arms: "arms", waist: "waist", legs: "legs" };
   const RES = ["Fire", "Water", "Thunder", "Ice", "Dragon"];
+  const star = n => n + "\u2605";
+  const VILLAGE = ["None", ...[1, 2, 3, 4, 5, 6].map(star)];
+  const CITY = ["None", ...[1, 2, 3, 4, 5, 6].map(star)];
   // Which talismans a search may use.
   const TAL_MODES = [["none", "None"], ["slots", "Slotted"], ["one", "1-Skill"], ["two", "2-Skill"], ["user", "User"]];
   const LIMIT = 300;
@@ -20,6 +23,7 @@
   const state = {
     cls: 1, gender: 1, weaponSlots: 0, // a Blademaster weapon's slots (0-3)
     stockSlots: 0, barrelSlots: 0,     // a bowgun's: the stock's (0-2) and the barrel's (0-1); the frame has none
+    village: 6, port: 6,               // quest levels: village 0-6 stars, city 0-6 stars (0 = none)
     talismans: "one", noNegative: true, extras: true,
     mine: [],          // the hunter's own talismans (ids), for the User choice
     want: [],          // [[tree, threshold]]
@@ -31,7 +35,8 @@
   let results = [], stats = null, running = false, ranQuery = null;
   try {
     const saved = JSON.parse(localStorage.getItem(STORE) || "null");
-    if (saved) for (const k of ["cls", "gender", "weaponSlots", "stockSlots", "barrelSlots", "talismans", "mine", "noNegative", "extras", "want", "pins", "exclude", "sort", "mats"]) if (saved[k] != null) state[k] = saved[k];
+    if (saved) for (const k of ["cls", "gender", "weaponSlots", "stockSlots", "barrelSlots", "village", "port", "talismans", "mine", "noNegative", "extras", "want", "pins", "exclude", "sort", "mats"]) if (saved[k] != null) state[k] = saved[k];
+    state.village = Math.min(6, Math.max(0, state.village | 0)); state.port = Math.min(6, Math.max(0, state.port | 0));
     state.weaponSlots = Math.min(3, Math.max(0, state.weaponSlots | 0)); state.stockSlots = Math.min(2, Math.max(0, state.stockSlots | 0)); state.barrelSlots = Math.min(1, Math.max(0, state.barrelSlots | 0));
     if (!TAL_MODES.some(m => m[0] === state.talismans)) state.talismans = "two";
     state.mine = (Array.isArray(state.mine) ? state.mine : []).filter(id => DATA.armor.talisman[id]);
@@ -85,7 +90,7 @@
       want: state.want.map(w => w.slice()), cls: state.cls, gender: state.gender,
       // A Gunner's weapon is a bowgun: its stock is the first container, its barrel the second.
       weaponSlots: state.cls === 2 ? state.stockSlots : state.weaponSlots, barrelSlots: state.cls === 2 ? state.barrelSlots : 0,
-      village: 9, port: 8, table: 0, talismans: state.talismans, mine: state.talismans === "user" ? state.mine.slice() : [], noNegative: state.noNegative, extras: state.extras, pins: Object.assign({}, state.pins), exclude: state.exclude.slice(),
+      village: state.village, port: state.port, table: 0, talismans: state.talismans, mine: state.talismans === "user" ? state.mine.slice() : [], noNegative: state.noNegative, extras: state.extras, pins: Object.assign({}, state.pins), exclude: state.exclude.slice(),
       owned: null,
     };
   }
@@ -102,6 +107,15 @@
     }
   }
 
+  // A quest-level limit: one option per star level.
+  function levels(id, labels, get, set) {
+    const box = $(id);
+    box.textContent = "";
+    labels.forEach((label, i) => { const o = el("option", "", label); o.value = i; box.appendChild(o); });
+    box.value = String(get());
+    box.onchange = () => { set(Number(box.value)); changed(); };
+  }
+
   function renderQuery() {
     seg("clsSeg", [[1, "Blademaster"], [2, "Gunner"]], () => state.cls, v => { state.cls = v; dropMisfits(); });
     seg("genderSeg", [[1, "Male"], [2, "Female"]], () => state.gender, v => { state.gender = v; dropMisfits(); });
@@ -112,6 +126,8 @@
     else seg("slotSeg", [[0, "0"], [1, "1"], [2, "2"], [3, "3"]], () => state.weaponSlots, v => { state.weaponSlots = v; });
     $("barrelRow").classList.toggle("hidden", !gun);
     seg("barrelSeg", [[0, "0"], [1, "1"]], () => state.barrelSlots, v => { state.barrelSlots = v; });
+    levels("villageSel", VILLAGE, () => state.village, v => { state.village = v; });
+    levels("portSel", CITY, () => state.port, v => { state.port = v; });
     {
       const box = $("talSel");
       box.textContent = "";
