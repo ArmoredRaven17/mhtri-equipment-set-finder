@@ -1,0 +1,208 @@
+// build-data.mjs — builds docs/data/*.js for the MH Tri Equipment Set Finder.
+//
+//   node scripts/build-data.mjs [--out <dir>] [--rom <dir>]
+//
+// SOURCE
+//   MHTri-Extract/out/equip   armor.json, decorations.json, skills.json,
+//                             manifest.json — read from the US game (RMHE08)
+//                             by MHTri-Extract/tools/build_tri_equip.py. The
+//                             source of every piece, slot count, skill point,
+//                             skill step and recipe in the app.
+//
+// CHECKS (any failure stops the build, nothing is written)
+//   - every tree but Torso Up has a ladder on the game's six steps, and
+//     every step names a skill the bundle has;
+//   - every piece and decoration names trees the bundle has;
+//   - a Torso Up piece has no other skill.
+// The report (docs/data/build-report.txt) lists what is assumed or unknown.
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..");
+const arg = (name, dflt) => {
+  const i = process.argv.indexOf(name);
+  return i > 0 ? process.argv[i + 1] : dflt;
+};
+const OUT = arg("--out", join(ROOT, "docs", "data"));
+const ROM = arg("--rom", "F:/Monster Hunter Extractions/MHTri-Extract/out/equip");
+// The charm generator's tables (templates, skill pools), read from the ROM
+// for the MH Tri Charm Tables app.
+const TALISMANS = arg("--talismans", "C:/Coding Repos/mhtri-charm-tables/docs/data.js");
+const json = f => JSON.parse(readFileSync(join(ROM, f), "utf8"));
+
+const romArmor = json("armor.json");
+const romDecos = json("decorations.json");
+const romSkills = json("skills.json");
+const manifest = json("manifest.json");
+
+const errors = [];
+const report = [];
+const norm = s => String(s).replace(/\s+/g, " ").trim();
+
+// ---- skills -----------------------------------------------------------
+// steps[tree] = the skill id at <=-20, <=-15, <=-10, >=10, >=15, >=20;
+// active[tree] = [[points, name], ...] one entry per distinct skill, at the
+// first total that gives it, highest first.
+const STEP_AT = [-20, -15, -10, 10, 15, 20];
+const torsoTree = romSkills.trees.find(t => t.name === "Torso Up");
+if (!torsoTree || torsoTree.ladder.length || torsoTree.id !== romSkills.torso) errors.push("Torso Up: not found, or it has a ladder");
+const TORSO = torsoTree ? torsoTree.id : 0;
+// MAX_ACTIVE: how many skills can be active at once: 8, from the game's code
+// (0x802724e8). A step with no skill takes no place.
+const skills = { TORSO, MAX_ACTIVE: romSkills.maxActive, STEP_AT, trees: {}, steps: {}, names: {}, active: {}, cats: {} };
+if (skills.MAX_ACTIVE !== 8) errors.push(`the skill limit is ${skills.MAX_ACTIVE}`);
+for (const s of romSkills.skills) skills.names[s.id] = norm(s.name);
+const treeId = new Map();
+for (const t of romSkills.trees) {
+  const name = norm(t.name);
+  if (treeId.has(name)) errors.push(`tree name twice: ${name}`);
+  if (!(t.id > 0 && t.id < 128)) errors.push(`tree id ${t.id}`);
+  treeId.set(name, t.id);
+  skills.trees[t.id] = name;
+  if (t.id === TORSO) continue; // a flag, not a ladder
+  const row = STEP_AT.map(() => 0);
+  for (const l of t.ladder) {
+    const k = STEP_AT.indexOf(l.points);
+    if (k < 0) errors.push(`tree ${name}: a step at ${l.points}`);
+    else if (!skills.names[l.skill]) errors.push(`tree ${name}: step ${l.points} names skill ${l.skill}, not in the bundle`);
+    else row[k] = l.skill;
+  }
+  if (!row[3] && !row[4] && !row[5]) errors.push(`tree ${name}: no positive skill`);
+  skills.steps[t.id] = row;
+  // One entry per distinct skill, at the first total that gives it. A tree
+  // whose +10 step has no skill (Handicraft) starts at +15.
+  const lad = [];
+  for (const k of [3, 4, 5]) if (row[k] && row[k] !== (k > 3 ? row[k - 1] : 0)) lad.push([STEP_AT[k], skills.names[row[k]]]);
+  for (const k of [2, 1, 0]) if (row[k] && row[k] !== (k < 2 ? row[k + 1] : 0)) lad.push([STEP_AT[k], skills.names[row[k]]]);
+  lad.sort((a, b) => b[0] - a[0]);
+  skills.active[t.id] = lad;
+}
+
+// ---- armor ------------------------------------------------------------
+// Every piece is searched at any quest level: where each material comes from
+// has not been read from the game, so no made-when level is known. `a` keeps
+// the MH3U finder's shape (ten base-13 digits) with every digit 0.
+const ANY_LEVEL = "0000000000";
+const CLASS = { Both: 0, Blademaster: 1, Gunner: 2 };
+const GENDER = { Both: 0, Male: 1, Female: 2 };
+const armor = { head: {}, chest: {}, arms: {}, waist: {}, legs: {} };
+const pieceRecipe = new Map(); // piece -> [[material, quantity], ...]
+const noRecipe = [];
+let nPieces = 0;
+for (const e of romArmor) {
+  const [slot, idStr] = e.id.split("-");
+  const id = Number(idStr);
+  const p = e.pieces[0];
+  if (e.pieces.length !== 1 || !armor[slot]) { errors.push(`${e.id}: unexpected shape`); continue; }
+  const name = norm(e.name);
+  if (!name) { errors.push(`${e.id}: no name`); continue; }
+  // A piece that can only be edited in is left out (as in the other finders).
+  if (/dummy/i.test(name)) { report.push(`left out (DUMMY): ${e.id} ${name}`); continue; }
+  const sk = [];
+  let torso = false;
+  for (const [tn, pts] of p.skills) {
+    const t = treeId.get(norm(tn));
+    if (!t) { errors.push(`${e.id} ${name}: unknown tree ${tn}`); continue; }
+    if (t === TORSO) { torso = true; continue; }
+    sk.push([t, pts]);
+  }
+  if (torso && sk.length) errors.push(`${e.id} ${name}: Torso Up piece with other skills`);
+  if (torso && slot === "chest") errors.push(`${e.id} ${name}: Torso Up on a chest piece`);
+  if (!(p.slots >= 0 && p.slots <= 3)) errors.push(`${e.id} ${name}: slots ${p.slots}`);
+  if (CLASS[e.class] === undefined || GENDER[e.gender] === undefined) errors.push(`${e.id}: class/gender ${e.class}/${e.gender}`);
+  if (e.res.length !== 5) errors.push(`${e.id} ${name}: ${e.res.length} resistances`);
+  // defense: [base, top level in the game's modes 0-1, top level in mode 2];
+  // the app shows base and the mode 2 top.
+  const d = e.defense;
+  if (d.length !== 3 || !(d[0] <= d[1] && d[1] <= d[2])) errors.push(`${e.id} ${name}: defense ${d}`);
+  armor[slot][id] = {
+    n: name, r: e.rarity, c: CLASS[e.class], g: GENDER[e.gender], s: p.slots,
+    sk, ...(torso ? { t: 1 } : {}), res: e.res, d: [d[0], d[2]], a: ANY_LEVEL, v: 0, h: 0,
+  };
+  // A piece with no recipe cannot be made at the smithy: the game gives it
+  // to the hunter another way. It is searched like any other piece and the
+  // page shows its materials as N/A.
+  if (!p.create.length) noRecipe.push(name);
+  pieceRecipe.set(armor[slot][id], p.create);
+  nPieces++;
+}
+
+// ---- decorations ------------------------------------------------------
+const decos = {};
+for (const d of romDecos) {
+  const sk = d.skills.map(([tn, pts]) => [treeId.get(norm(tn)), pts]);
+  if (sk.some(x => !x[0] || x[0] === TORSO)) errors.push(`deco ${d.name}: bad tree`);
+  if (!(d.slots >= 1 && d.slots <= 3)) errors.push(`deco ${d.name}: slots ${d.slots}`);
+  if (decos[d.id]) errors.push(`deco id twice: ${d.id}`);
+  if (!d.create.length) errors.push(`deco ${d.name}: no recipe`);
+  decos[d.id] = { n: norm(d.name), s: d.slots, sk, a: ANY_LEVEL };
+}
+
+// ---- materials --------------------------------------------------------
+// What each piece is made from at the smithy: materials[part][id] is a flat
+// list of item index, quantity, item index, quantity ...; items[] holds the
+// names. The page shows it on a result; the search does not read it.
+const materials = { items: [] };
+{
+  const idx = new Map();
+  for (const slot of Object.keys(armor)) {
+    materials[slot] = {};
+    for (const [id, a] of Object.entries(armor[slot])) {
+      const rec = pieceRecipe.get(a);
+      if (!rec || !rec.length) continue;
+      const flat = [];
+      for (const [n, q] of rec) {
+        const name = norm(n);
+        if (!name || !(q > 0)) errors.push(`${a.n}: material ${n} x${q}`);
+        if (!idx.has(name)) { idx.set(name, materials.items.length); materials.items.push(name); }
+        flat.push(idx.get(name), q);
+      }
+      materials[slot][id] = flat;
+    }
+  }
+}
+
+// ---- report and output ------------------------------------------------
+report.unshift(
+  `ROM bundle made ${manifest.made}; ${manifest.game}`,
+  ...Object.entries(manifest.rom).map(([f, h]) => `  ${f} ${String(h).slice(0, 16)}`),
+  `armor pieces: ${nPieces} (ROM entries ${romArmor.length})`,
+  `decorations: ${Object.keys(decos).length}`,
+  `trees: ${Object.keys(skills.trees).length}; ladders: ${Object.keys(skills.active).length}; activated skills: ${Object.keys(skills.names).length}`,
+  `the most skills active at once: ${skills.MAX_ACTIVE}`,
+  "",
+  "-- NOT READ FROM THE GAME --",
+  "where each material comes from: every piece and decoration is searched at any quest level, and the page offers no level limit",
+  "the recipe tables' flag and group bytes (what unlocks a recipe at the smithy)",
+  "the game mode that sets a piece's top upgrade level: the top defense shown is the higher of the two the game has",
+  "how often a talisman is given: the app orders talismans by the number of charm rolls that give them, every charm counted alike",
+  "",
+  `-- pieces with no recipe (${noRecipe.length}): searched at any level, materials N/A --`,
+  ...noRecipe,
+  "",
+);
+if (errors.length) {
+  console.error(`BUILD FAILED: ${errors.length} problem(s)`);
+  for (const e of errors.slice(0, 80)) console.error("  " + e);
+  process.exit(1);
+}
+mkdirSync(OUT, { recursive: true });
+const emit = (file, name, obj) =>
+  writeFileSync(join(OUT, file), `// Generated by scripts/build-data.mjs — do not edit.\n(typeof window !== "undefined" ? window : globalThis).${name} = ${JSON.stringify(obj)};\n`);
+emit("skills.js", "SS_SKILLS", skills);
+emit("armor.js", "SS_ARMOR", armor);
+emit("decos.js", "SS_DECOS", decos);
+emit("materials.js", "SS_MATERIALS", materials);
+{
+  const src = readFileSync(TALISMANS, "utf8"), mark = "window.TRI_CHARM_DATA = ";
+  const at = src.indexOf(mark);
+  if (at < 0) { console.error("BUILD FAILED: the talisman data file has changed shape"); process.exit(1); }
+  const tal = JSON.parse(src.slice(at + mark.length).trim().replace(/;$/, ""));
+  for (const pool of tal.pools) for (const t of pool) if (!skills.trees[t] || t === TORSO) { console.error(`BUILD FAILED: talisman skill ${t} is not a tree`); process.exit(1); }
+  for (const [id, name] of Object.entries(tal.trees)) if (skills.trees[id] !== norm(name)) { console.error(`BUILD FAILED: talisman tree ${id} is ${name}, the bundle has ${skills.trees[id]}`); process.exit(1); }
+  emit("talismans.js", "TRI_CHARM_DATA", tal);
+}
+writeFileSync(join(OUT, "build-report.txt"), report.join("\n") + "\n");
+console.log(report.slice(0, 9).join("\n"));
+console.log(`written to ${OUT}`);

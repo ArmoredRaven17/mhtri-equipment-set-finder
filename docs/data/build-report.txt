@@ -1,0 +1,32 @@
+ROM bundle made 2026-12-11; Monster Hunter Tri (RMHE08, US)
+  main.dol 7cbf86cccc274ef6
+  com_data.rso 39d43fcad9d8fc16
+  lobby_data.rso 71a05264484bf10c
+armor pieces: 643 (ROM entries 643)
+decorations: 131
+trees: 84; ladders: 83; activated skills: 197
+the most skills active at once: 8
+
+-- NOT READ FROM THE GAME --
+where each material comes from: every piece and decoration is searched at any quest level, and the page offers no level limit
+the recipe tables' flag and group bytes (what unlocks a recipe at the smithy)
+the game mode that sets a piece's top upgrade level: the top defense shown is the higher of the two the game has
+how often a talisman is given: the app orders talismans by the number of charm rolls that give them, every charm counted alike
+
+-- pieces with no recipe (15): searched at any level, materials N/A --
+Grinder Bracelet
+Factory Bracelet
+Upstream Bracelet
+Blast Bracelet
+Pep Bracelet
+Draw Earring
+Silence Earring
+Jump Earring
+Charge Earring
+Sprint Earring
+Demon Edge Earring
+Voracious Earring
+Kirin Earring
+Stimulus Earring
+Earring of Fate
+

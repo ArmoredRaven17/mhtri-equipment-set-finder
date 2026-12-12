@@ -1,0 +1,58 @@
+# MH Tri Equipment Set Finder
+
+Pick the armor skills you want; the app searches every combination of Monster Hunter Tri armor, talismans
+and decorations for sets that activate them. Built on the MH3U Equipment Set Finder.
+
+Game data was extracted from the Wii disc for the US version.
+
+Every set is totalled a second time by separate code (`docs/engine.js`, through `docs/guard.js`) before it is shown.
+A set that fails that check is dropped, counted in the status line and logged to the console.
+
+## Rules read from the game
+
+- At most 8 skills are active. The game walks the skill trees in order and keeps the first 8; a tree whose step
+  has no skill (Handicraft at 10) takes no place.
+- Torso Up multiplies the chest's points, its decorations included, by 1 + the worn pieces that carry it.
+- A Blademaster weapon has 0-3 slots. A bowgun is a frame, a barrel and a stock: the stock has 0-2 slots and the
+  barrel 0-1, each on its own, so a decoration cannot span the two.
+
+## Talismans
+
+The talisman is the sixth part of a set. **Talismans** chooses which a search may use:
+
+- **None** no talisman;
+- **Slotted** any talisman, for its slots alone (shown as "Any Talisman" with 1, 2 or 3 slots);
+- **1-Skill** also talismans with one skill;
+- **2-Skill** every talisman;
+- **User** only the talismans you enter (Add a talisman), whatever they are.
+
+The game seeds its charm generator with one fixed value, so there is one table and nothing to choose.
+`docs/talisman-engine.js` is the MH Tri Charm Tables app's generator; `docs/talismans.js` turns its rows into parts.
+Each armor combination is listed once, with the talisman given by the most charm rolls that completes it, or with
+none when none is needed. Pin a talisman to search with your own.
+
+## Run
+
+    node scripts/dev-server.mjs 8145
+
+Plain JavaScript, no build step, served from `docs/`.
+
+## Data
+
+    node scripts/build-data.mjs       # docs/data/*.js from MHTri-Extract/out/equip and the Charm Tables app's data.js
+
+The bundle in `MHTri-Extract/out/equip` is written by `MHTri-Extract/tools/build_tri_equip.py`, which reads the
+game's own tables. `docs/data/build-report.txt` lists what is assumed or not known.
+
+## Tests
+
+    node scripts/test-engine.mjs        # the checker
+    node scripts/test-search.mjs        # solver vs brute force on small tables, then real requests
+
+## Known limits
+
+- No quest-level limit: where each material comes from has not been read from the game, so every piece and
+  decoration is searched whatever the hunter's progress.
+- 15 pieces have no smithy recipe (the game gives them another way); their materials show as N/A.
+- The top defense shown is the higher of the two top upgrade levels the game has.
+- "Given by the most charm rolls" counts every charm alike.
