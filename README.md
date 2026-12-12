@@ -57,8 +57,13 @@ The bundle in `mh-rom-tools/out/tri` is a copy of what `MHTri-Extract/tools/buil
 
 - Quest-level limits (Village 1-6 stars, City 1-6 stars) are worked out per piece and per decoration from the
   game's quest, monster and gathering data by `scripts/ranks.mjs`. The assumptions are listed at the top of that
-  file and in the build report. Materials with no source there (Arena coins, trade and farm items) do not hold a
-  piece back.
-- 15 pieces have no smithy recipe (the game gives them another way); their materials show as N/A.
+  file and in the build report.
+- A piece with a material that has no source there (Arena coins, trade and farm items) is uncertain. It opens no
+  earlier than its sourced materials allow and no earlier than its name's suffix does: a name ending "+" (the
+  High Rank version of a set) from City 4 stars, at any Village level; any other name from Village 1 star or
+  City 1 star. A piece whose materials all have a source keeps the level worked out. The build report lists the
+  uncertain pieces whose level this changed.
+- 15 pieces have no smithy recipe (the game gives them another way); they are searched at any level and their
+  materials show as N/A. **Uncraftable armor** set to No leaves them out of a search, unless one is pinned.
 - The top defense shown is the higher of the two top upgrade levels the game has.
 - "Given by the most charm rolls" counts every charm alike.

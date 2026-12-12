@@ -8,14 +8,14 @@ trees: 84; ladders: 83; activated skills: 197
 the most skills active at once: 8
 
 -- NOT READ FROM THE GAME --
-combinations, shops, the farm, the fishing fleet, trades and the Arena's coins: a material with no source found does not hold a piece back
+combinations, shops, the farm, the fishing fleet, trades and the Arena's coins: a material with no source found makes an armor piece uncertain (see UNCERTAIN PIECES)
 which large monsters visit Moga Woods at which point in the story: only its gathering points are counted, from Village 1 star
 what unlocks each star level, and the smithy's own conditions for listing a recipe
 the recipe tables' flag and group bytes (what unlocks a recipe at the smithy)
 the game mode that sets a piece's top upgrade level: the top defense shown is the higher of the two the game has
 how often a talisman is given: the app orders talismans by the number of charm rolls that give them, every charm counted alike
 
--- pieces with no recipe (15): searched at any level, materials N/A --
+-- pieces with no recipe (15): searched at any level unless Uncraftable armor is turned off, materials N/A --
 Grinder Bracelet
 Factory Bracelet
 Upstream Bracelet
@@ -47,7 +47,7 @@ Earring of Fate
   city 6 star: 9 quests
 quest 19001 The Brilliant Darkness: no gathering set for stage 10 at high rank
 
--- materials with no source found (22): they do not hold a piece back --
+-- materials with no source found (22): an armor piece that needs one is uncertain --
   Great Jaggi Coin: 13 recipes
   Qurupeco Coin: 18 recipes
   Lagiacrus Coin: 16 recipes
@@ -70,6 +70,69 @@ quest 19001 The Brilliant Darkness: no gathering set for stage 10 at high rank
   Great Jaggi Head: 1 recipes
   Black Gem Ticket: 1 recipes
   Dung Bomb: 1 recipes
+
+-- UNCERTAIN PIECES --
+Rule, from the owner on 2026-12-11: "If we are uncertain, we can fallback to their suffix, set them to the minimal level for each rank." and "a lot of the time anything like Jaggi is Low Rank, Jaggi S is High rank", but "Some armors are not in Low Rank". An armor piece that has a recipe and at least one material with no source found is uncertain. Its level is the later of the level of its sourced materials and a floor from its name: a name ending "+" (MH Tri's High Rank version of a set; there is no G Rank) opens at City 4 stars at any Village level, since the Village has no High Rank; any other name opens at Village 1 star or City 1 star, the least level of the lowest rank, which only keeps it out with no quests at all. A piece whose materials all have a source keeps the level worked out, a piece with no recipe stays at any level, and with Village 6 stars and City 6 stars every piece is searched. No other suffix or prefix is read.
+uncertain pieces: 72 (22 ending "+", 50 other)
+pieces whose level changed because of the floor: 57 (20 ending "+", 37 other)
+  Ranger's Girdle: any level -> Village 1, City 1
+  Archer's Girdle: any level -> Village 1, City 1
+  Guild Bard Bolero: any level -> Village 1, City 1
+  Guild Bard Vest: any level -> Village 1, City 1
+  Scholar's Blouse: any level -> Village 1, City 1
+  Scholar's Vest: any level -> Village 1, City 1
+  Guild Bard Bolero+: any level -> Village -, City 4
+  Guild Bard Vest+: any level -> Village -, City 4
+  Scholar's Blouse+: any level -> Village -, City 4
+  Scholar's Vest+: any level -> Village -, City 4
+  Ranger's Gauntlets: any level -> Village 1, City 1
+  Archer's Gauntlets: any level -> Village 1, City 1
+  Guild Bard Braces: any level -> Village 1, City 1
+  Guild Bard Sleeves: any level -> Village 1, City 1
+  Scholar's Gloves: any level -> Village 1, City 1
+  Scholar's Sleeves: any level -> Village 1, City 1
+  Guild Bard Braces+: any level -> Village -, City 4
+  Guild Bard Sleeves+: any level -> Village -, City 4
+  Scholar's Gloves+: any level -> Village -, City 4
+  Scholar's Sleeves+: any level -> Village -, City 4
+  Ranger's Faulds: any level -> Village 1, City 1
+  Archer's Bandolier: any level -> Village 1, City 1
+  Guild Bard Coil: any level -> Village 1, City 1
+  Guild Bard Coat: any level -> Village 1, City 1
+  Scholar's Skirt: any level -> Village 1, City 1
+  Scholar's Mini: any level -> Village 1, City 1
+  Guild Bard Coil+: any level -> Village -, City 4
+  Guild Bard Coat+: any level -> Village -, City 4
+  Scholar's Skirt+: any level -> Village -, City 4
+  Scholar's Mini+: any level -> Village -, City 4
+  Ranger's Espadrilles: any level -> Village 1, City 1
+  Archer's Espadrilles: any level -> Village 1, City 1
+  Guild Bard Boots: any level -> Village 1, City 1
+  Guild Bard Gaiters: any level -> Village 1, City 1
+  Scholar's Socks: any level -> Village 1, City 1
+  Scholar's Sandals: any level -> Village 1, City 1
+  Guild Bard Boots+: any level -> Village -, City 4
+  Guild Bard Gaiters+: any level -> Village -, City 4
+  Scholar's Socks+: any level -> Village -, City 4
+  Scholar's Sandals+: any level -> Village -, City 4
+  Ranger's Headgear: any level -> Village 1, City 1
+  Archer's Turban: any level -> Village 1, City 1
+  Guild Bard Lobos: any level -> Village 1, City 1
+  Guild Bard Hat: any level -> Village 1, City 1
+  Scholar's Beret: any level -> Village 1, City 1
+  Scholar's Cap: any level -> Village 1, City 1
+  Guild Bard Lobos+: any level -> Village -, City 4
+  Guild Bard Hat+: any level -> Village -, City 4
+  Scholar's Beret+: any level -> Village -, City 4
+  Scholar's Cap+: any level -> Village -, City 4
+  Wyvernking Eyepatch: any level -> Village 1, City 1
+  Blast Earring: any level -> Village 1, City 1
+  Pursuit Earring: any level -> Village 1, City 1
+  Hawkeye Earring: any level -> Village 1, City 1
+  Grace Earring: any level -> Village 1, City 1
+  Sword Saint Earring: any level -> Village 1, City 1
+  Barrage Earring: any level -> Village 1, City 1
+decorations with a material with no source found: 4 (Antidote Jewel, Guts Jewel, Fortitude Jewel, Dung Jewel); 0 of them end "+". The rule is not applied to decorations: they keep the level of their sourced materials
 
 -- the first level each recipe opens at on one list alone (- = not on that list alone) --
 Leather Vest: Village 1, City 1
@@ -98,18 +161,18 @@ Barroth Mail: Village 3, City 2
 Barroth Vest: Village 3, City 2
 Gobul Mail: Village 4, City 2
 Gobul Vest: Village 4, City 2
-Ranger's Girdle: no material with a known source: any level
-Archer's Girdle: no material with a known source: any level
-Guild Bard Bolero: no material with a known source: any level
-Guild Bard Vest: no material with a known source: any level
-Scholar's Blouse: no material with a known source: any level
-Scholar's Vest: no material with a known source: any level
+Ranger's Girdle: Village 1, City 1 (uncertain: no material with a known source)
+Archer's Girdle: Village 1, City 1 (uncertain: no material with a known source)
+Guild Bard Bolero: Village 1, City 1 (uncertain: no material with a known source)
+Guild Bard Vest: Village 1, City 1 (uncertain: no material with a known source)
+Scholar's Blouse: Village 1, City 1 (uncertain: no material with a known source)
+Scholar's Vest: Village 1, City 1 (uncertain: no material with a known source)
 Rathian Mail: Village 4, City 2
 Rathian Vest: Village 4, City 2
 Gigginox Mail: Village 4, City 2
 Gigginox Vest: Village 4, City 2
-Ingot Mail: Village 5, City 3
-Ingot Vest: Village 5, City 3
+Ingot Mail: Village 5, City 3 (uncertain)
+Ingot Vest: Village 5, City 3 (uncertain)
 Lagiacrus Mail: Village 5, City 3
 Lagiacrus Vest: Village 5, City 3
 Rathalos Mail: Village 5, City 3
@@ -159,10 +222,10 @@ Barroth Mail+: Village -, City 4
 Barroth Vest+: Village -, City 4
 Gobul Mail+: Village -, City 4
 Gobul Vest+: Village -, City 4
-Guild Bard Bolero+: no material with a known source: any level
-Guild Bard Vest+: no material with a known source: any level
-Scholar's Blouse+: no material with a known source: any level
-Scholar's Vest+: no material with a known source: any level
+Guild Bard Bolero+: Village -, City 4 (uncertain: no material with a known source)
+Guild Bard Vest+: Village -, City 4 (uncertain: no material with a known source)
+Scholar's Blouse+: Village -, City 4 (uncertain: no material with a known source)
+Scholar's Vest+: Village -, City 4 (uncertain: no material with a known source)
 Rathian Mail+: Village -, City 4
 Rathian Vest+: Village -, City 4
 Gigginox Mail+: Village -, City 5
@@ -198,10 +261,10 @@ Amagi Muneate+: Village -, City 6
 Escadora Soul: Village -, City 6
 Escadora Seele: Village -, City 6
 Chakra Necklace: Village -, City 6
-HellHunter Jacket: Village 4, City 2
-HellHunter Leather: Village 4, City 2
-SoulHunter Jacket: Village 4, City 2
-SoulHunter Leather: Village 4, City 2
+HellHunter Jacket: Village 4, City 2 (uncertain)
+HellHunter Leather: Village 4, City 2 (uncertain)
+SoulHunter Jacket: Village 4, City 2 (uncertain)
+SoulHunter Leather: Village 4, City 2 (uncertain)
 Leather Gloves: Village 1, City 1
 Chainmail Gloves: Village 1, City 1
 Hunter's Vambraces: Village 1, City 1
@@ -225,16 +288,16 @@ Barroth Vambraces: Village 3, City 2
 Barroth Guards: Village 3, City 2
 Gobul Vambraces: Village 4, City 2
 Gobul Guards: Village 4, City 2
-Ranger's Gauntlets: no material with a known source: any level
-Archer's Gauntlets: no material with a known source: any level
-Guild Bard Braces: no material with a known source: any level
-Guild Bard Sleeves: no material with a known source: any level
-Scholar's Gloves: no material with a known source: any level
-Scholar's Sleeves: no material with a known source: any level
+Ranger's Gauntlets: Village 1, City 1 (uncertain: no material with a known source)
+Archer's Gauntlets: Village 1, City 1 (uncertain: no material with a known source)
+Guild Bard Braces: Village 1, City 1 (uncertain: no material with a known source)
+Guild Bard Sleeves: Village 1, City 1 (uncertain: no material with a known source)
+Scholar's Gloves: Village 1, City 1 (uncertain: no material with a known source)
+Scholar's Sleeves: Village 1, City 1 (uncertain: no material with a known source)
 Rathian Vambraces: Village 4, City 2
 Rathian Guards: Village 4, City 2
-Gigginox Vambraces: Village 4, City 2
-Gigginox Guards: Village 4, City 2
+Gigginox Vambraces: Village 4, City 2 (uncertain)
+Gigginox Guards: Village 4, City 2 (uncertain)
 Ingot Vambraces: Village 5, City 3
 Ingot Guards: Village 5, City 3
 Lagiacrus Vambraces: Village 5, City 3
@@ -282,14 +345,14 @@ Barroth Vambraces+: Village -, City 4
 Barroth Guards+: Village -, City 4
 Gobul Vambraces+: Village -, City 4
 Gobul Guards+: Village -, City 4
-Guild Bard Braces+: no material with a known source: any level
-Guild Bard Sleeves+: no material with a known source: any level
-Scholar's Gloves+: no material with a known source: any level
-Scholar's Sleeves+: no material with a known source: any level
+Guild Bard Braces+: Village -, City 4 (uncertain: no material with a known source)
+Guild Bard Sleeves+: Village -, City 4 (uncertain: no material with a known source)
+Scholar's Gloves+: Village -, City 4 (uncertain: no material with a known source)
+Scholar's Sleeves+: Village -, City 4 (uncertain: no material with a known source)
 Rathian Vambraces+: Village -, City 4
 Rathian Guards+: Village -, City 4
-Gigginox Vambraces+: Village -, City 5
-Gigginox Guards+: Village -, City 5
+Gigginox Vambraces+: Village -, City 5 (uncertain)
+Gigginox Guards+: Village -, City 5 (uncertain)
 Ingot Vambraces+: Village -, City 5
 Ingot Guards+: Village -, City 5
 Dober Vambraces: Village -, City 5
@@ -348,12 +411,12 @@ Barroth Faulds: Village 3, City 2
 Barroth Coat: Village 3, City 2
 Gobul Faulds: Village 4, City 2
 Gobul Coat: Village 4, City 2
-Ranger's Faulds: no material with a known source: any level
-Archer's Bandolier: no material with a known source: any level
-Guild Bard Coil: no material with a known source: any level
-Guild Bard Coat: no material with a known source: any level
-Scholar's Skirt: no material with a known source: any level
-Scholar's Mini: no material with a known source: any level
+Ranger's Faulds: Village 1, City 1 (uncertain: no material with a known source)
+Archer's Bandolier: Village 1, City 1 (uncertain: no material with a known source)
+Guild Bard Coil: Village 1, City 1 (uncertain: no material with a known source)
+Guild Bard Coat: Village 1, City 1 (uncertain: no material with a known source)
+Scholar's Skirt: Village 1, City 1 (uncertain: no material with a known source)
+Scholar's Mini: Village 1, City 1 (uncertain: no material with a known source)
 Rathian Faulds: Village 4, City 2
 Rathian Coat: Village 4, City 2
 Gigginox Faulds: Village 4, City 2
@@ -409,10 +472,10 @@ Barroth Faulds+: Village -, City 4
 Barroth Coat+: Village -, City 4
 Gobul Faulds+: Village -, City 4
 Gobul Coat+: Village -, City 4
-Guild Bard Coil+: no material with a known source: any level
-Guild Bard Coat+: no material with a known source: any level
-Scholar's Skirt+: no material with a known source: any level
-Scholar's Mini+: no material with a known source: any level
+Guild Bard Coil+: Village -, City 4 (uncertain: no material with a known source)
+Guild Bard Coat+: Village -, City 4 (uncertain: no material with a known source)
+Scholar's Skirt+: Village -, City 4 (uncertain: no material with a known source)
+Scholar's Mini+: Village -, City 4 (uncertain: no material with a known source)
 Rathian Faulds+: Village -, City 4
 Rathian Coat+: Village -, City 4
 Gigginox Faulds+: Village -, City 5
@@ -472,16 +535,16 @@ Barroth Greaves: Village 3, City 2
 Barroth Leggings: Village 3, City 2
 Gobul Greaves: Village 4, City 2
 Gobul Leggings: Village 4, City 2
-Ranger's Espadrilles: no material with a known source: any level
-Archer's Espadrilles: no material with a known source: any level
-Guild Bard Boots: no material with a known source: any level
-Guild Bard Gaiters: no material with a known source: any level
-Scholar's Socks: no material with a known source: any level
-Scholar's Sandals: no material with a known source: any level
+Ranger's Espadrilles: Village 1, City 1 (uncertain: no material with a known source)
+Archer's Espadrilles: Village 1, City 1 (uncertain: no material with a known source)
+Guild Bard Boots: Village 1, City 1 (uncertain: no material with a known source)
+Guild Bard Gaiters: Village 1, City 1 (uncertain: no material with a known source)
+Scholar's Socks: Village 1, City 1 (uncertain: no material with a known source)
+Scholar's Sandals: Village 1, City 1 (uncertain: no material with a known source)
 Rathian Greaves: Village 3, City 1
 Rathian Leggings: Village 3, City 1
-Gigginox Greaves: Village 4, City 2
-Gigginox Leggings: Village 4, City 2
+Gigginox Greaves: Village 4, City 2 (uncertain)
+Gigginox Leggings: Village 4, City 2 (uncertain)
 Ingot Greaves: Village 5, City 3
 Ingot Leggings: Village 5, City 3
 Lagiacrus Greaves: Village 5, City 3
@@ -532,10 +595,10 @@ Barroth Greaves+: Village -, City 4
 Barroth Leggings+: Village -, City 4
 Gobul Greaves+: Village -, City 4
 Gobul Leggings+: Village -, City 4
-Guild Bard Boots+: no material with a known source: any level
-Guild Bard Gaiters+: no material with a known source: any level
-Scholar's Socks+: no material with a known source: any level
-Scholar's Sandals+: no material with a known source: any level
+Guild Bard Boots+: Village -, City 4 (uncertain: no material with a known source)
+Guild Bard Gaiters+: Village -, City 4 (uncertain: no material with a known source)
+Scholar's Socks+: Village -, City 4 (uncertain: no material with a known source)
+Scholar's Sandals+: Village -, City 4 (uncertain: no material with a known source)
 Rathian Greaves+: Village -, City 4
 Rathian Leggings+: Village -, City 4
 Gigginox Greaves+: Village -, City 5
@@ -569,7 +632,7 @@ Amagi Hakama+: Village -, City 6
 Escadora Scale: Village -, City 6
 Escadora Scala: Village -, City 6
 Chakra Anklet: Village -, City 6
-Black Leather Pants: Village 4, City 2
+Black Leather Pants: Village 4, City 2 (uncertain)
 Leather Headgear: Village 1, City 1
 Piscine Mask: Village 1, City 1
 Chainmail Headgear: Village 1, City 1
@@ -593,12 +656,12 @@ Barroth Helm: Village 3, City 2
 Barroth Cap: Village 3, City 2
 Gobul Helm: Village 4, City 2
 Gobul Cap: Village 4, City 2
-Ranger's Headgear: no material with a known source: any level
-Archer's Turban: no material with a known source: any level
-Guild Bard Lobos: no material with a known source: any level
-Guild Bard Hat: no material with a known source: any level
-Scholar's Beret: no material with a known source: any level
-Scholar's Cap: no material with a known source: any level
+Ranger's Headgear: Village 1, City 1 (uncertain: no material with a known source)
+Archer's Turban: Village 1, City 1 (uncertain: no material with a known source)
+Guild Bard Lobos: Village 1, City 1 (uncertain: no material with a known source)
+Guild Bard Hat: Village 1, City 1 (uncertain: no material with a known source)
+Scholar's Beret: Village 1, City 1 (uncertain: no material with a known source)
+Scholar's Cap: Village 1, City 1 (uncertain: no material with a known source)
 Rathian Helm: Village 4, City 2
 Rathian Cap: Village 4, City 2
 Gigginox Helm: Village 4, City 2
@@ -651,10 +714,10 @@ Barroth Helm+: Village -, City 4
 Barroth Cap+: Village -, City 4
 Gobul Helm+: Village -, City 4
 Gobul Cap+: Village -, City 4
-Guild Bard Lobos+: no material with a known source: any level
-Guild Bard Hat+: no material with a known source: any level
-Scholar's Beret+: no material with a known source: any level
-Scholar's Cap+: no material with a known source: any level
+Guild Bard Lobos+: Village -, City 4 (uncertain: no material with a known source)
+Guild Bard Hat+: Village -, City 4 (uncertain: no material with a known source)
+Scholar's Beret+: Village -, City 4 (uncertain: no material with a known source)
+Scholar's Cap+: Village -, City 4 (uncertain: no material with a known source)
 Rathian Helm+: Village -, City 4
 Rathian Cap+: Village -, City 4
 Gigginox Helm+: Village -, City 5
@@ -691,16 +754,16 @@ Escadora Wisdom: Village -, City 6
 Escadora Sagesse: Village -, City 6
 Chakra Earring: Village -, City 6
 Skull Mask: Village 5, City 3
-Jaggi Mask: Village 2, City 1
-Wyvernking Eyepatch: no material with a known source: any level
-Shadow Shades: Village 4, City 2
-Blast Earring: no material with a known source: any level
-Pursuit Earring: no material with a known source: any level
-Hawkeye Earring: no material with a known source: any level
-Grace Earring: no material with a known source: any level
-Sword Saint Earring: no material with a known source: any level
-Barrage Earring: no material with a known source: any level
-Antidote Jewel: Village 1, City 1
+Jaggi Mask: Village 2, City 1 (uncertain)
+Wyvernking Eyepatch: Village 1, City 1 (uncertain: no material with a known source)
+Shadow Shades: Village 4, City 2 (uncertain)
+Blast Earring: Village 1, City 1 (uncertain: no material with a known source)
+Pursuit Earring: Village 1, City 1 (uncertain: no material with a known source)
+Hawkeye Earring: Village 1, City 1 (uncertain: no material with a known source)
+Grace Earring: Village 1, City 1 (uncertain: no material with a known source)
+Sword Saint Earring: Village 1, City 1 (uncertain: no material with a known source)
+Barrage Earring: Village 1, City 1 (uncertain: no material with a known source)
+Antidote Jewel: Village 1, City 1 (a material with no source found)
 Antidote Jewel+: Village 4, City 2
 Paralysis Jewel: Village 1, City 1
 Paralysis Jewel+: Village 4, City 2
@@ -825,11 +888,11 @@ Checkmate Jewel: Village -, City 5
 Resistor Jewel: Village -, City 6
 Release Jewel: Village -, City 5
 Catalyst Jewel: Village -, City 6
-Guts Jewel: Village 3, City 2
-Fortitude Jewel: Village -, City 5
+Guts Jewel: Village 3, City 2 (a material with no source found)
+Fortitude Jewel: Village -, City 5 (a material with no source found)
 Salvo Jewel: Village -, City 5
 Fusillade Jewel: Village -, City 6
-Dung Jewel: Village 1, City 1
+Dung Jewel: Village 1, City 1 (a material with no source found)
 Torchlight Jewel: Village 5, City 3
 
 -- the first level each charm is found at on one list alone --

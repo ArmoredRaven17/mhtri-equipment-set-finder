@@ -33,8 +33,23 @@
 //     from the game, so its monsters are not counted.
 //   - Arena quests are not counted (their item lists are fillers).
 //   - Combinations, shops, the farm, the fishing fleet and trades have not
-//     been read from the game. A material with no source found does not
-//     hold a piece back; it is listed in the report.
+//     been read from the game. A material with no source found is listed in
+//     the report; it adds nothing to a recipe's level by itself, but it
+//     makes the piece UNCERTAIN (below).
+//
+// UNCERTAIN PIECES (the owner's rule, 2026-12-11: "If we are uncertain, we
+// can fallback to their suffix, set them to the minimal level for each
+// rank."). A piece that has a recipe and at least one material with no
+// source found is uncertain. Its region is the later of the region of its
+// sourced materials and a floor read from its name (suffixFloor):
+//   - a name ending "+" is the High Rank version of a set: City 4 stars, at
+//     any Village level (the Village has no High Rank);
+//   - any other name: the least level of the lowest rank, Village 1 star or
+//     City 1 star. A base name does not prove Low Rank ("Some armors are not
+//     in Low Rank"), so this only keeps the piece out with no quests at all.
+// A piece whose materials all have a source keeps the level worked out. A
+// piece with no recipe is not uncertain (build-data.mjs). No other suffix or
+// prefix is read.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -54,6 +69,11 @@ export const encode = a => Array.from(a, x => x.toString(13)).join("");
 export const withTop = a => { const b = Uint8Array.from(a); b[VMAX] = Math.min(b[VMAX], GMAX); return b; };
 // MH Tri: with both lists finished (6 stars and 6 stars) every piece is searched.
 export const withTriTop = a => { const b = Uint8Array.from(a); for (let v = VTOP; v <= VMAX; v++) b[v] = Math.min(b[v], GTOP); return b; };
+// The floor of an uncertain piece, from its name's suffix (see UNCERTAIN PIECES).
+export const suffixFloor = name => (/\+$/.test(String(name).trim()) ? region(0, 4) : region(1, 1));
+// A recipe's region with the floor applied: `known` of its `count` materials have a source.
+export const uncertain = (count, known) => count > 0 && known < count;
+export const floored = (reg, name, count, known) => (uncertain(count, known) ? all(reg, suffixFloor(name)) : reg);
 // The first level a region opens at on one list alone (0 = never).
 export const firstCity = a => (a[0] <= GTOP ? a[0] : 0);
 export const firstVillage = a => { for (let v = 1; v <= VTOP; v++) if (a[v] === 0) return v; return 0; };
@@ -116,7 +136,8 @@ export function buildRanks(dir) {
   if (!moga) throw new Error("no Moga Woods gathering set");
   for (const item of moga) add(item, region(1, 0));
 
-  // A recipe: every material with a source must be available.
+  // A recipe: every material with a source must be available. `known` is
+  // how many of the materials have one.
   const unknown = new Map();
   const recipeRegion = (materials, owner) => {
     let r = ANYWHERE, known = 0;

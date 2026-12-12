@@ -108,6 +108,7 @@
   //   want: [[treeId, threshold], ...], cls: 1 Blademaster | 2 Gunner,
   //   gender: 1 Male | 2 Female, weaponSlots: 0-3 (a bowgun's stock: 0-2), barrelSlots: 0-1 (a bowgun's barrel),
   //   village: 0 none | 1-6 stars, port (the city): 0 none | 1-3 Low Rank | 4-6 High Rank,
+  //   uncraftable: false leaves out armor with no smithy recipe (u: 1 in the data); anything else keeps it,
   //   talismans: "none" | "slots" a stand-in for any talisman with that many slots |
   //     "one" also talismans with one skill | "two" every talisman | "user" only the hunter's own, mine: [ids],
   //   table: 0 (MH Tri has one charm table; kept for the shared shape),
@@ -161,6 +162,7 @@
       if (excluded.has(`${slot}-${p.id}`)) fails.push(`${a.n}: excluded.`);
       // The hunter's own talismans are theirs whatever the level.
       if (!(slot === "talisman" && query.talismans === "user") && !unlocked(a.a)) fails.push(`${a.n}: above the rank limit.`);
+      if (a.u === 1 && query.uncraftable === false) fails.push(`${a.n}: cannot be made at the smithy.`);
       if (query.owned && !(query.owned.armor[slot] || []).includes(p.id)) fails.push(`${a.n}: not owned.`);
     }
     for (const id of Object.keys(used))

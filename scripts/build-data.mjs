@@ -21,7 +21,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildRanks, encode, withTriTop, firstVillage, firstCity, ANYWHERE } from "./ranks.mjs";
+import { buildRanks, encode, withTriTop, firstVillage, firstCity, ANYWHERE, uncertain, floored } from "./ranks.mjs";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const arg = (name, dflt) => {
@@ -87,15 +87,31 @@ for (const t of romSkills.trees) {
 // a: the made-when string (ranks.mjs): per village level 0..9 (MH Tri uses
 // 0..6), the least city level that makes the piece available, as ten base-13
 // digits. A piece with no recipe is given by the game another way and is
-// searched at any level.
+// searched at any level (and carries u: 1, see below).
+// A piece with a recipe and a material with no source found is UNCERTAIN
+// (ranks.mjs): its level is the later of the level of its sourced materials
+// and a floor from its name's suffix — a name ending "+" (High Rank) City 4
+// stars at any Village level, any other name Village 1 star or City 1 star.
+// A piece whose materials all have a source keeps the level worked out.
+// Decorations are left as they were (`suffix` false): none that has a
+// material with no source found has a name ending "+".
 const ranks = buildRanks(ROM);
 const ANY_LEVEL = encode(ANYWHERE);
 const levelRows = [];
-const madeWhen = (materials, owner) => {
+const levelText = r => `Village ${firstVillage(r) || "-"}, City ${firstCity(r) || "-"}`;
+const uncertainPieces = [], floorChanges = [], uncertainDecos = [];
+const madeWhen = (materials, owner, suffix) => {
   if (!materials.length) return ANY_LEVEL;
   const { region, known } = ranks.recipeRegion(materials, owner);
-  const r = withTriTop(region);
-  levelRows.push(`${owner}: ${known ? `Village ${firstVillage(r) || "-"}, City ${firstCity(r) || "-"}` : "no material with a known source: any level"}`);
+  const before = withTriTop(region);
+  const unsure = uncertain(materials.length, known);
+  if (unsure && !suffix) uncertainDecos.push(owner);
+  const r = suffix ? withTriTop(floored(region, owner, materials.length, known)) : before;
+  if (unsure && suffix) {
+    uncertainPieces.push(owner);
+    if (encode(r) !== encode(before)) floorChanges.push({ name: owner, high: /\+$/.test(owner), old: known ? levelText(before) : "any level", now: levelText(r) });
+  }
+  levelRows.push(`${owner}: ${levelText(r)}${unsure ? (suffix ? (known ? " (uncertain)" : " (uncertain: no material with a known source)") : " (a material with no source found)") : ""}`);
   return encode(r);
 };
 const CLASS = { Both: 0, Blademaster: 1, Gunner: 2 };
@@ -132,11 +148,13 @@ for (const e of romArmor) {
   if (d.length !== 3 || !(d[0] <= d[1] && d[1] <= d[2])) errors.push(`${e.id} ${name}: defense ${d}`);
   armor[slot][id] = {
     n: name, r: e.rarity, c: CLASS[e.class], g: GENDER[e.gender], s: p.slots,
-    sk, ...(torso ? { t: 1 } : {}), res: e.res, d: [d[0], d[2]], a: madeWhen(p.create, name), v: 0, h: 0,
+    sk, ...(torso ? { t: 1 } : {}), res: e.res, d: [d[0], d[2]], a: madeWhen(p.create, name, true), v: 0, h: 0,
+    ...(p.create.length ? {} : { u: 1 }),
   };
   // A piece with no recipe cannot be made at the smithy: the game gives it
-  // to the hunter another way. It is searched like any other piece and the
-  // page shows its materials as N/A.
+  // to the hunter another way. It carries u: 1 ("uncraftable"); the search
+  // uses it unless the query turns such pieces off (query.uncraftable ===
+  // false), and the page shows its materials as N/A.
   if (!p.create.length) noRecipe.push(name);
   pieceRecipe.set(armor[slot][id], p.create);
   nPieces++;
@@ -150,7 +168,7 @@ for (const d of romDecos) {
   if (!(d.slots >= 1 && d.slots <= 3)) errors.push(`deco ${d.name}: slots ${d.slots}`);
   if (decos[d.id]) errors.push(`deco id twice: ${d.id}`);
   if (!d.create.length) errors.push(`deco ${d.name}: no recipe`);
-  decos[d.id] = { n: norm(d.name), s: d.slots, sk, a: madeWhen(d.create, norm(d.name)) };
+  decos[d.id] = { n: norm(d.name), s: d.slots, sk, a: madeWhen(d.create, norm(d.name), false) };
 }
 
 // ---- materials --------------------------------------------------------
@@ -187,22 +205,29 @@ report.unshift(
   `the most skills active at once: ${skills.MAX_ACTIVE}`,
   "",
   "-- NOT READ FROM THE GAME --",
-  "combinations, shops, the farm, the fishing fleet, trades and the Arena's coins: a material with no source found does not hold a piece back",
+  "combinations, shops, the farm, the fishing fleet, trades and the Arena's coins: a material with no source found makes an armor piece uncertain (see UNCERTAIN PIECES)",
   "which large monsters visit Moga Woods at which point in the story: only its gathering points are counted, from Village 1 star",
   "what unlocks each star level, and the smithy's own conditions for listing a recipe",
   "the recipe tables' flag and group bytes (what unlocks a recipe at the smithy)",
   "the game mode that sets a piece's top upgrade level: the top defense shown is the higher of the two the game has",
   "how often a talisman is given: the app orders talismans by the number of charm rolls that give them, every charm counted alike",
   "",
-  `-- pieces with no recipe (${noRecipe.length}): searched at any level, materials N/A --`,
+  `-- pieces with no recipe (${noRecipe.length}): searched at any level unless Uncraftable armor is turned off, materials N/A --`,
   ...noRecipe,
   "",
   `-- quest levels: ${ranks.counted} village and city quests counted --`,
   ...Object.entries(ranks.perLevel).map(([k, n]) => `  ${k} star: ${n} quests`),
   ...ranks.notes,
   "",
-  `-- materials with no source found (${ranks.unknown.size}): they do not hold a piece back --`,
+  `-- materials with no source found (${ranks.unknown.size}): an armor piece that needs one is uncertain --`,
   ...[...ranks.unknown].map(([n, owners]) => `  ${n}: ${owners.length} recipes`),
+  "",
+  "-- UNCERTAIN PIECES --",
+  "Rule, from the owner on 2026-12-11: \"If we are uncertain, we can fallback to their suffix, set them to the minimal level for each rank.\" and \"a lot of the time anything like Jaggi is Low Rank, Jaggi S is High rank\", but \"Some armors are not in Low Rank\". An armor piece that has a recipe and at least one material with no source found is uncertain. Its level is the later of the level of its sourced materials and a floor from its name: a name ending \"+\" (MH Tri's High Rank version of a set; there is no G Rank) opens at City 4 stars at any Village level, since the Village has no High Rank; any other name opens at Village 1 star or City 1 star, the least level of the lowest rank, which only keeps it out with no quests at all. A piece whose materials all have a source keeps the level worked out, a piece with no recipe stays at any level, and with Village 6 stars and City 6 stars every piece is searched. No other suffix or prefix is read.",
+  `uncertain pieces: ${uncertainPieces.length} (${uncertainPieces.filter(n => /\+$/.test(n)).length} ending "+", ${uncertainPieces.filter(n => !/\+$/.test(n)).length} other)`,
+  `pieces whose level changed because of the floor: ${floorChanges.length} (${floorChanges.filter(c => c.high).length} ending "+", ${floorChanges.filter(c => !c.high).length} other)`,
+  ...floorChanges.map(c => `  ${c.name}: ${c.old} -> ${c.now}`),
+  `decorations with a material with no source found: ${uncertainDecos.length} (${uncertainDecos.join(", ")}); ${uncertainDecos.filter(n => /\+$/.test(n)).length} of them end "+". The rule is not applied to decorations: they keep the level of their sourced materials`,
   "",
   "-- the first level each recipe opens at on one list alone (- = not on that list alone) --",
   ...levelRows,

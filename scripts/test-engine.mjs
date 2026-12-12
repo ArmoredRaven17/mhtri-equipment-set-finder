@@ -4,7 +4,7 @@ import { DATA, SSEngine, makeSkills, ok, done } from "./load.mjs";
 // The made-up tables carry made-when levels (ranks.mjs) on a 9 / 8 scale to
 // exercise that rule; MH Tri's own levels are Village 0-6 and City 0-6.
 
-import { region, encode, withTop } from "./ranks.mjs";
+import { region, all, encode, withTop, withTriTop, suffixFloor, uncertain, floored } from "./ranks.mjs";
 const A = (vm, gm) => encode(withTop(region(vm, gm))); // made from village level vm or port level gm
 // ---- made-up tables: every rule in isolation --------------------------
 const T = {
@@ -80,6 +80,29 @@ const Q = o => Object.assign({ want: [], cls: 1, gender: 2, weaponSlots: 0, vill
   ok(!SSEngine.verify(j, Q({ weaponSlots: 3, village: 7, port: 8 }), T).ok && SSEngine.verify(j, Q({ weaponSlots: 3, village: 8, port: 0 }), T).ok, "level limit on a decoration");
   const u = { weapon: { slots: 0, decos: [] }, pieces: { head: P(2), chest: null, arms: null, waist: null, legs: null } };
   ok(SSEngine.verify(u, Q({ cls: 2 }), T).ok && !SSEngine.verify(u, Q({ cls: 2, port: 7 }), T).ok, "level limit on a top-level piece");
+}
+{ // armor with no smithy recipe (u: 1): left out when the query turns it off, a pinned piece excepted
+  const TU = Object.assign({}, T, { armor: Object.assign({}, T.armor, { head: Object.assign({}, T.armor.head, { 1: Object.assign({}, T.armor.head[1], { u: 1 }) }) }) });
+  const b = { weapon: { slots: 0, decos: [] }, pieces: { head: P(1), chest: P(1), arms: null, waist: null, legs: null } };
+  ok(SSEngine.verify(b, Q({}), TU).ok && SSEngine.verify(b, Q({ uncraftable: true }), TU).ok, "a piece with no recipe passes when the option is missing or on");
+  const off = SSEngine.verify(b, Q({ uncraftable: false }), TU);
+  ok(!off.ok && off.fails.length === 1 && off.fails[0] === "H: cannot be made at the smithy.", "and fails when it is off");
+  ok(SSEngine.verify(b, Q({ uncraftable: false, pins: { head: 1 } }), TU).ok, "a pinned piece with no recipe passes with the option off");
+  ok(!SSEngine.verify(b, Q({ uncraftable: false, pins: { chest: 1 } }), TU).ok, "a pin on another part does not excuse it");
+  ok(SSEngine.verify(b, Q({ uncraftable: false }), T).ok, "pieces with a recipe are not touched by the option");
+}
+{ // uncertain pieces (ranks.mjs): the floor from the name's suffix
+  const enc = (reg, name, count, known) => encode(withTriTop(floored(reg, name, count, known)));
+  ok(uncertain(2, 1) && uncertain(1, 0) && !uncertain(2, 2) && !uncertain(0, 0), "uncertain: a recipe with a material that has no source; not a full one, not a missing one");
+  ok(encode(suffixFloor("X Helm+")) === "4444444444" && encode(suffixFloor("X Helm")) === "1000000000" && encode(suffixFloor("X+ Helm")) === "1000000000" && encode(suffixFloor("X Helm S")) === "1000000000", "only a trailing + is read");
+  const none = new Uint8Array(10); // no sourced material: nothing holds it back
+  const open = (a, v, c) => c >= parseInt(a[v], 13);
+  const plus = enc(none, "X Helm+", 1, 0), base = enc(none, "X Helm", 1, 0);
+  ok(!open(plus, 6, 3) && !open(plus, 0, 3) && open(plus, 0, 4) && open(plus, 6, 4) && open(plus, 1, 4), "an uncertain + piece: City 4 stars, whatever the Village level");
+  ok(!open(base, 0, 0) && open(base, 1, 0) && open(base, 0, 1), "an uncertain base piece: Village 1 star or City 1 star, not with no quests");
+  ok(enc(region(0, 5), "X Helm+", 2, 1) === "5555555555" && enc(region(5, 3), "X Helm", 2, 1) === encode(withTriTop(region(5, 3))), "a later level from the sourced materials stands");
+  ok(enc(region(5, 3), "X Helm+", 2, 1) === "4444444444" && enc(all(region(2, 5), region(0, 3)), "X Helm+", 3, 2) === "5544444444", "the floor and the sourced materials: the later of the two");
+  ok(enc(region(1, 1), "X Helm+", 2, 2) === "1000000000" && enc(region(3, 0), "X Helm+", 1, 1) === encode(withTriTop(region(3, 0))) && enc(none, "X Helm+", 0, 0) === "0000000000", "a fully sourced piece and a piece with no recipe are left as worked out");
 }
 
 { // the ladder's steps and the first total that gives each skill
@@ -164,6 +187,16 @@ const Q = o => Object.assign({ want: [], cls: 1, gender: 2, weaponSlots: 0, vill
     ok(!at("chest", "Rathalos Mail", 4, 2) && at("chest", "Rathalos Mail", 5, 0) && at("chest", "Rathalos Mail", 0, 3), "Rathalos Mail: Village 5 stars or City 3 stars");
     ok(!at("chest", "Rathalos Mail+", 6, 4) && at("chest", "Rathalos Mail+", 0, 5), "Rathalos Mail+: High Rank, City 5 stars");
     ok(at("head", "Earring of Fate", 0, 0), "a piece with no recipe is searched at any level");
+    // An uncertain piece (made from Arena coins alone): its name's suffix gives the floor.
+    ok(!at("head", "Guild Bard Lobos+", 6, 3) && at("head", "Guild Bard Lobos+", 0, 4) && at("head", "Guild Bard Lobos+", 1, 4), "Guild Bard Lobos+: City 4 stars, not Village 6 stars with City 3");
+    ok(!at("head", "Guild Bard Lobos", 0, 0) && at("head", "Guild Bard Lobos", 1, 0) && at("head", "Guild Bard Lobos", 0, 1), "Guild Bard Lobos: Village 1 star or City 1 star");
+    // Uncraftable armor: the flag is on exactly the pieces with no recipe.
+    let flagged = 0, wrong = 0;
+    for (const s of ["head", "chest", "arms", "waist", "legs"]) for (const [id, a] of Object.entries(DATA.armor[s])) { if (a.u) flagged++; if (!!a.u !== !M[s][id]) wrong++; }
+    ok(flagged === 15 && wrong === 0, `u marks the 15 pieces with no recipe (${flagged}, ${wrong} wrong)`);
+    const fate = wear("head", "Earring of Fate");
+    ok(!SSEngine.verify(fate, Object.assign(QL(6, 6), { uncraftable: false }), DATA).ok && SSEngine.verify(fate, Object.assign(QL(6, 6), { uncraftable: true }), DATA).ok, "Earring of Fate: out with Uncraftable armor off");
+    ok(SSEngine.verify(fate, Object.assign(QL(6, 6), { uncraftable: false, pins: { head: fate.pieces.head.id } }), DATA).ok, "and in again when pinned");
     let top = 0, total = 0;
     for (const s of ["head", "chest", "arms", "waist", "legs"]) for (const a of Object.values(DATA.armor[s])) { total++; if (parseInt(a.a[6], 13) <= 6) top++; }
     ok(top === total, "every piece is searched at Village 6 stars and City 6 stars");
